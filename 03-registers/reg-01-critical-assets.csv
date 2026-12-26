@@ -1,0 +1,5 @@
+asset_id,asset_name,category,ip_or_fqdn,vlan,owner,business_unit,criticality,compliance_scope,rpo_target,rto_target,backup_method,status,last_reviewed
+AST-001,dc01.corp.example,Server (Active Directory),10.10.20.10,VLAN 20 (SERVERS),System Administrator,IT & Infrastructure,Critical,Shared-NIS2,4h,4h,Proxmox PBS (Immutable) + Off-Site Pull,Active,2026-12-26
+AST-002,fw01.corp.example,Network (OPNsense Firewall),10.10.10.1,VLAN 10 (MGMT-SOC),System Administrator,IT & Infrastructure,Critical,Shared-NIS2,24h,2h,Automated Encrypted config.xml + Offline Copy,Active,2026-12-26
+AST-003,erp-prod.corp.example,Application Server (ERP/Production),10.10.20.20,VLAN 20 (SERVERS),IT Manager,Industrial / ATECO NIS2,Critical,ISO+NIS2,4h,4h,Proxmox PBS (Immutable) + Veeam CE Off-Site,Active,2026-12-26
+AST-004,mkt-cms.corp.example,Web Server (Marketing CMS),10.10.50.15,VLAN 50 (DMZ),Marketing / IT,Marketing & Sales,Medium,ISO-Only,24h,24h,Proxmox PBS (Daily Snapshot),Active,2026-12-26

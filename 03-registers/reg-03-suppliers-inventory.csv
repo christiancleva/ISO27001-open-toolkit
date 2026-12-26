@@ -1,0 +1,4 @@
+supplier_id,supplier_name,service_provided,business_unit,criticality,compliance_scope,acn_portal_reported,certifications,security_clauses_nda,incident_notification_sla,remote_access_method,status,last_reviewed
+SUP-001,CloudMail Provider Example,Microsoft 365 (Exchange/SharePoint/OneDrive),IT & Infrastructure,Critical,Shared-NIS2,Yes,ISO 27001; SOC 2 Type II,Yes (DPA + Standard Clauses),24h (Portal Advisory),None (SaaS Admin Only),Active,2026-12-26
+SUP-002,ERP Maintainer Srl (Example),ERP Application Support & DB Maintenance,Industrial / ATECO NIS2,High,ISO+NIS2,Yes,None (Questionnaire Passed),Yes (NDA + 12h Breach Clause),12h,OpenVPN + MFA (Disabled by Default - 10.10.98.0/24),Active,2026-12-26
+SUP-003,WebAgency Example Srl,Public Website & Marketing CMS Maintenance,Marketing & Sales,Low,ISO-Only,No,None (Standard Contract),Yes (NDA),48h,HTTPS CMS Admin + MFA (DMZ Only),Active,2026-12-26

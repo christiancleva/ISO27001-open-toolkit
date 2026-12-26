@@ -1,0 +1,85 @@
+name: Compliance Toolkit CI Lint
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-toolkit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Validate YAML Frontmatter, CSVs, SoA (93 controls) & Internal Links
+        run: |
+          python3 - << 'EOF'
+          import csv, os, re, sys, yaml
+          from pathlib import Path
+
+          errors = []
+          root = Path(".")
+
+          # 1. Validate YAML frontmatter & internal Markdown links
+          md_files = [p for p in root.rglob("*.md") if ".git" not in p.parts]
+          link_re = re.compile(r'\[[^\]]+\]\(([^)]+)\)')
+
+          for md in md_files:
+              text = md.read_text(encoding="utf-8")
+              if text = md.read_text(encoding="utf-8").replace("\r\n", "\n"):
+                  parts = text.split("---\n", 2)
+                  if len(parts) >= 3:
+                      try:
+                          yaml.safe_load(parts[1])
+                      except yaml.YAMLError as e:
+                          errors.append(f"[YAML] {md}: {e}")
+
+              for match in link_re.findall(text):
+                  target = match.split("#")[0].strip()
+                  if not target or target.startswith(("http://", "https://", "mailto:")):
+                      continue
+                  resolved = (md.parent / target).resolve()
+                  if not resolved.exists():
+                      errors.append(f"[BROKEN LINK] {md} -> {match}")
+
+          # 2. Validate CSV UTF-8 syntax & column consistency
+          csv_files = [p for p in root.rglob("*.csv") if ".git" not in p.parts]
+          for cf in csv_files:
+              try:
+                  with cf.open(encoding="utf-8", newline="") as f:
+                      rows = list(csv.reader(f))
+                  if not rows:
+                      errors.append(f"[CSV] {cf}: empty file")
+                      continue
+                  expected_cols = len(rows[0])
+                  for idx, row in enumerate(rows[1:], start=2):
+                      if len(row) != expected_cols:
+                          errors.append(f"[CSV] {cf} line {idx}: expected {expected_cols} cols, got {len(row)}")
+              except Exception as e:
+                  errors.append(f"[CSV] {cf}: {e}")
+
+          # 3. Validate SoA has exactly 93 Annex A controls
+          soa = root / "00-isms-core" / "soa-iso27001-nis2.csv"
+          if soa.exists():
+              with soa.open(encoding="utf-8", newline="") as f:
+                  soa_rows = list(csv.DictReader(f))
+              if len(soa_rows) != 93:
+                  errors.append(f"[SoA] Expected 93 Annex A controls, found {len(soa_rows)}")
+          else:
+              errors.append("[SoA] Missing 00-isms-core/soa-iso27001-nis2.csv")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print(f"OK: {len(md_files)} Markdown files, {len(csv_files)} CSV files, and 93 SoA controls validated.")
+          EOF

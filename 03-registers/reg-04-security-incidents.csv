@@ -1,0 +1,3 @@
+incident_id,detection_date_t0,reported_by,affected_assets,business_unit,compliance_scope,acn_category,is_significant_nis2,csirt_24h_protocol,csirt_72h_protocol,csirt_1m_status,gdpr_breach_assessed,root_cause_summary,status
+INC-2026-001,2026-11-10 09:15,Wazuh SIEM Alert,CSP-2025-019 (VLAN 40),Administration,ISO-Only,None (Blocked),No,N/A,N/A,N/A,Yes (No Personal Data),Phishing attachment blocked by EDR before execution; user password reset,Closed
+INC-2026-002,2026-12-05 14:30,Zabbix SLA Alert,AST-002 (WAN Link / VPN),IT & Infrastructure,Shared-NIS2,IS-3 (Availability),Yes,CSIRT-2026-000123,CSIRT-2026-000123-N72,Submitted,Yes (No Personal Data),ISP fiber cut + failover misconfiguration; firewall failover fixed and tested,Closed

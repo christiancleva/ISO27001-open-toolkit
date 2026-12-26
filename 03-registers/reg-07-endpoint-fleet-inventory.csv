@@ -1,0 +1,4 @@
+asset_tag,serial_number,device_type,model,assigned_user,business_unit,compliance_scope,os_version,disk_encryption,edr_wazuh_agent,status,assignment_date,disposal_wiping_date,last_reviewed
+CSP-2026-001,SN-LTP-994821,Laptop,Dell Latitude 5440,M. Rossi (SysAdmin),IT & Infrastructure,Shared-NIS2,Windows 11 Pro 24H2,BitLocker (TPM+PIN),Active (Wazuh + Defender),In Use,2026-02-10,,2026-12-26
+CSP-2026-002,SN-LTP-883210,Laptop,Lenovo ThinkPad T14,L. Bianchi (Commissioning),Industrial / ATECO NIS2,ISO+NIS2,Windows 11 Pro 24H2,BitLocker (TPM),Active (Wazuh + Defender),In Use,2026-03-15,,2026-12-26
+CSP-2025-019,SN-DSK-441002,Desktop PC,HP ProDesk 400 G9,A. Verdi (Backoffice),Administration,ISO-Only,Windows 11 Pro 24H2,BitLocker (TPM),Removed (Decommissioned),Decommissioned,2025-01-12,2026-11-20 (NIST 800-88 Wipe),2026-12-26
