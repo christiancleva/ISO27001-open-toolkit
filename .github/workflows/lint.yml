@@ -36,11 +36,11 @@ jobs:
 
           for md in md_files:
               text = md.read_text(encoding="utf-8")
-              if text == md.read_text(encoding="utf-8").replace("\r\n", "\n"):
-                  parts = text.split("---\n", 2)
-                  if len(parts) >= 3:
+              if text.startswith("---"):
+                  frontmatter = re.match(r"\A---(?:\r?\n)(.*?)(?:\r?\n)---(?:\r?\n|\Z)", text, re.DOTALL)
+                  if frontmatter:
                       try:
-                          yaml.safe_load(parts[1])
+                          yaml.safe_load(frontmatter.group(1))
                       except yaml.YAMLError as e:
                           errors.append(f"[YAML] {md}: {e}")
 

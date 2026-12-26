@@ -4,7 +4,7 @@
 [![Standard](https://img.shields.io/badge/ISO%2FIEC-27001%3A2022-green.svg)]()
 [![NIS2](https://img.shields.io/badge/NIS2%20Italia-D.Lgs.%20138%2F2024%20%7C%20ACN%20379907%2F2025-orange.svg)]()
 
-> 🇬🇧 **English version available here:** [`README.md`](ISO27001-open-toolkit/README.md)
+> 🇬🇧 **English version available here:** [`README.md`](README.md)
 
 Un toolkit documentale e tecnico **open-source, snello e pronto per l'audit**, progettato per le **PMI italiane** che devono allinearsi contemporaneamente alla norma **ISO/IEC 27001:2022** e alla **Direttiva NIS2** (**D.Lgs. 138/2024**, **Determinazione ACN 379907/2025** e **Determinazione ACN 314287/2026**) in qualità di **Soggetti Importanti**.
 
