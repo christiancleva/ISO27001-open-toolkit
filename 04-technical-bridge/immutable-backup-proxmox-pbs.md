@@ -23,6 +23,7 @@ related_docs:
   - ../03-registers/reg-01-critical-assets.csv
   - network-segmentation-firewall.md
   - monitoring-wazuh-zabbix.md
+  - snippets/backup/verify_pbs_immutability.sh
 ---
 
 # Immutable Backups & Disaster Recovery: Proxmox VE + PBS
@@ -128,3 +129,4 @@ Archive the following artifacts to demonstrate compliance during ISO/IEC 27001:2
 - [ ] **Automated Verify Logs:** Last 30–90 days of PBS Verification Job logs showing `0` corrupted chunks.
 - [ ] **Quarterly Restore Test Reports (`RC.RP-01`):** Completed restore test records from `proc-02-backup-restore-testing.md` with measured RTO/RPO vs. targets.
 - [ ] **Alerting Integration Proof:** Evidence that backup failures or datastore capacity greater than 85% trigger alerts in Zabbix/Wazuh.
+- [ ] **Automated Read-Only Evidence Script (`v1.1.0`):** Run [`snippets/backup/verify_pbs_immutability.sh`](snippets/backup/verify_pbs_immutability.sh) directly on the PBS host (`sudo ./verify_pbs_immutability.sh --export /root/private-audits`) to collect a timestamped snapshot of datastores, token ACLs, and Verify/Sync/Prune jobs.

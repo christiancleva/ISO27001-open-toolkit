@@ -1,7 +1,7 @@
-# ISO/IEC 27001:2022 & NIS2 Italy Open Toolkit (`v1.0.0`)
+# ISO/IEC 27001:2022 & NIS2 Italy Open Toolkit (`v1.1.0`)
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)]()
-[![Standard](https://img.shields.io/badge/ISO%2FIEC-27001%3A2022-green.svg)]()
+[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)]()
+[![Standard](https://img.shields.io/badge/ISO%2FIEC-27001%3A2022%2FAmd%201%3A2024-green.svg)]()
 [![NIS2](https://img.shields.io/badge/NIS2%20Italy-D.Lgs.%20138%2F2024%20%7C%20ACN%20379907%2F2025-orange.svg)]()
 
 > 🇮🇹 **Versione Italiana disponibile qui:** [`README.it.md`](README.it.md)
@@ -11,7 +11,7 @@ A practical, audit-ready, sysadmin-friendly compliance toolkit designed for **It
 ### Design Philosophy
 * **Lean "6+1" Policy Architecture:** 6 core operational policies covering 100% of ISO 27001 Annex A and ACN Annex 1 (avoiding 30–40 redundant documents that create annual Board review debt under Art. 23), plus 1 plain-language Employee Acceptable Use Policy (`POL-07`) ready for HR onboarding.
 * **Modular NIS2 Overlay:** Keep your ISO/IEC 27001:2022 core clean; the Italian regulatory delta (37 baseline measures, ACN portal calendar, `IS-1`/`IS-2`/`IS-3` notifications) lives in `05-nis2-italy-overlay/`.
-* **Sysadmin Technical Bridge:** Every compliance requirement maps directly to real, open-source or zero-license-cost implementations (**Wazuh**, **Zabbix**, **pfSense/OPNsense**, **Proxmox VE/PBS**, **Veeam CE + M365**, **Greenbone/OpenVAS**).
+* **Sysadmin Technical Bridge & Compliance-as-Code (`v1.1.0`):** Every compliance requirement maps directly to real, open-source or zero-license-cost implementations (**Wazuh**, **Zabbix**, **pfSense/OPNsense**, **Proxmox VE/PBS**, **Veeam CE + M365**, **Greenbone/OpenVAS**) plus ready-to-use executable snippets in [`04-technical-bridge/snippets/`](04-technical-bridge/snippets/README.md) (Wazuh XML rules, Zabbix Linux/Windows templates, Ansible & PowerShell/Bash read-only audit scripts).
 * **Obsidian & Git Ready:** Standardized English YAML frontmatter across all Markdown files and GitHub-renderable CSV registers.
 
 ---
@@ -29,15 +29,15 @@ flowchart TB
     CORE -.-> NIS2["05-nis2-italy-overlay/<br/>ACN / NIS2 Delta (IT)"]
 ```
 
-| Folder | Role | Language | Contents & Index |
-| :--- | :--- | :---: | :--- |
-| **[`00-isms-core/`](00-isms-core/)** | Core Governance | IT / EN | ISMS Scope, RACI Matrix, and 93-control ISO/NIS2 Statement of Applicability (`SoA`). |
-| **[`01-policies/`](01-policies/)** | Policy Suite | IT | Lean "6+1" policy set (6 core governance/IT policies + 1 Employee AUP). |
-| **[`02-procedures/`](02-procedures/)** | Operational SOPs | IT | Step-by-step workflows with built-in Audit Trail tables for recurring checks. |
-| **[`03-registers/`](03-registers/)** | Live Registers | EN / IT | GitHub-friendly CSV templates for Critical Assets, Risks, and ICT Suppliers. |
-| **[`04-technical-bridge/`](04-technical-bridge/)** | Technical Guides | EN | Open-source sysadmin baselines (Wazuh, Zabbix, OPNsense, Proxmox/PBS, Veeam, OpenVAS). |
-| **[`05-nis2-italy-overlay/`](05-nis2-italy-overlay/)** | Regulatory Delta | IT | Italian NIS2 specifics: 37-measure gap checklist, ACN calendar, `IS-1..IS-3` & CSIRT forms. |
-| **[`99-templates/`](99-templates/)** | Templates | IT / EN | Standardized Markdown + YAML frontmatter templates for new policies and SOPs. |
+| Folder                                                 | Role             | Language | Contents & Index                                                                            |
+| :----------------------------------------------------- | :--------------- | :------: | :------------------------------------------------------------------------------------------ |
+| **[`00-isms-core/`](00-isms-core/)**                   | Core Governance  | IT / EN  | ISMS Scope (`Amd 1:2024`), RACI Matrix, Risk Methodology, Objectives/KPIs (`6.2`/`9.1`), and 93-control SoA. |
+| **[`01-policies/`](01-policies/)**                     | Policy Suite     |    IT    | Lean "6+1" policy set (6 core governance/IT policies + 1 Employee AUP with Art. 4 Statuto Lavoratori).      |
+| **[`02-procedures/`](02-procedures/)**                 | Operational SOPs |    IT    | 5 step-by-step workflows with built-in Audit Trail tables for recurring checks.                              |
+| **[`03-registers/`](03-registers/)**                   | Live Registers   | EN / IT  | 7 GitHub-friendly CSV templates (Critical Assets, Risks, Suppliers, Incidents, NC/CAPA, Training, Fleet).    |
+| **[`04-technical-bridge/`](04-technical-bridge/)**     | Technical Guides |    EN    | 6 open-source sysadmin guides + MIT-licensed executable [`snippets/`](04-technical-bridge/snippets/README.md) (`v1.1.0`). |
+| **[`05-nis2-italy-overlay/`](05-nis2-italy-overlay/)** | Regulatory Delta |    IT    | Italian NIS2 specifics: 37-measure gap checklist, ACN calendar, `IS-1..IS-3` & CSIRT forms.                  |
+| **[`99-templates/`](99-templates/)**                   | Templates        | IT / EN  | 5 templates: Policy, Procedure, Internal Audit (`9.2`), Management Review (`9.3`), Supplier Questionnaire.   |
 
 ---
 
@@ -54,13 +54,13 @@ flowchart TB
 
 ---
 
-## Quick-Start Adoption Guide (`v1.0.0`)
+## Quick-Start Adoption Guide (`v1.1.0`)
 
 1. **Fork or Clone into a Private Repository:** Never commit real IP addresses, employee names, or risk registers to a public repository.
-2. **Define Scope & Roles:** Customize `00-isms-core/isms-scope.md` and `00-isms-core/raci-governance-matrix.md` (assigning the ACN Point of Contact and CSIRT Referent).
-3. **Populate Live Registers:** Replace the sanitized example rows in `03-registers/` (`reg-01`, `reg-02`, `reg-03`) with your real assets, risks, and ICT/cloud suppliers.
-4. **Run the NIS2 Gap Analysis:** Walk through `05-nis2-italy-overlay/nis2-gap-analysis-checklist.md` (37 measures) and update the `status` column in `00-isms-core/soa-iso27001-nis2.csv`.
+2. **Define Scope & Roles:** Customize `00-isms-core/isms-scope.md` (including `Amd 1:2024` climate assessment), `raci-governance-matrix.md`, `risk-assessment-methodology.md`, and `isms-objectives-and-kpis.md`.
+3. **Populate Live Registers:** Replace the sanitized example rows in `03-registers/` (`reg-01` – `reg-07`) with your real assets, risks, ICT/cloud suppliers, incidents, CAPA, training, and endpoint fleet.
+4. **Run the NIS2 Gap Analysis:** Walk through `05-nis2-italy-overlay/nis2-gap-analysis-checklist.md` (37 measures), resolve the 6 `TBD` rows, and update `status` in `00-isms-core/soa-iso27001-nis2.csv`.
 5. **Approve Policies (Art. 23):** Customize placeholders (`[Nome Azienda]`) in `01-policies/`, obtain formal Management/Board approval (`status: approved`), and collect employee signatures on `pol-07-acceptable-use-employees.md`.
-6. **Implement & Collect Evidence:** Follow the guides in `04-technical-bridge/` and log recurring operational checks in the Audit Trail tables of `02-procedures/`.
+6. **Implement, Deploy Snippets & Collect Evidence:** Follow the guides and executable MIT snippets in `04-technical-bridge/` (`snippets/`), log recurring checks in `02-procedures/`, and archive Internal Audit (`9.2`) & Management Review (`9.3`) records using `99-templates/`.
 
 > **Disclaimer:** This toolkit is an open-source operational accelerator and does not constitute formal legal advice. Always validate final regulatory submissions with your DPO, legal counsel, or accredited ISO/IEC 27001 auditor.

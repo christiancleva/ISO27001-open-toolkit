@@ -1,0 +1,13 @@
+# License: MIT
+# Sanitized example Ansible inventory for verify_linux_baseline.yml
+# Copy to inventory.ini (in a private folder or ignored path) and replace with real internal IPs.
+# NEVER commit real production IPs or SSH credentials to a public repository.
+
+[linux_servers]
+erp-prod.corp.example ansible_host=10.10.20.20
+pbs01.corp.example ansible_host=10.10.30.10
+wazuh01.corp.example ansible_host=10.10.10.20
+
+[linux_servers:vars]
+ansible_user=adm.ansible
+ansible_python_interpreter=/usr/bin/python3

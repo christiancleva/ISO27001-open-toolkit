@@ -136,3 +136,4 @@ Collect and archive the following artifacts to prove compliance during ISO/IEC 2
 - [ ] **Hardening & Drift Report (`A.8.9`):** **Wazuh SCA (CIS Benchmark)** compliance score export for Linux and Windows servers.
 - [ ] **GPO & Encryption Report (`PR.DS-01`, `A.7.9`):** Exported HTML report (`Get-GPOReport -All -ReportType Html`) and BitLocker/LUKS encryption status inventory for all laptops.
 - [ ] **Patching & Vulnerability Proof (`PR.PS-02`, `ID.RA-01`):** Latest OpenVAS scan report and OS patch level summary showing zero EOL systems in production.
+- [ ] **Automated Read-Only Audit Evidence (`v1.1.0`):** Run [`snippets/ansible/verify_linux_baseline.yml`](snippets/ansible/verify_linux_baseline.yml) (Linux SSH/MFA/agents/firewall/NTP) and [`snippets/windows/audit_ad_baseline.ps1`](snippets/windows/audit_ad_baseline.ps1) (AD privileged groups, inactive accounts, password policies & PSOs) to generate CSV audit snapshots.

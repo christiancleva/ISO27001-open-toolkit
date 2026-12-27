@@ -1,0 +1,176 @@
+# License: MIT
+# Compatible with: Zabbix 6.4 and Zabbix 7.0+ (Active Checks on 10051/TCP TLS/PSK)
+# Requires: zabbix-agent2 (Windows)
+# Collision-safe: designed to coexist alongside official "Windows by Zabbix agent active" template.
+zabbix_export:
+  version: '6.4'
+  date: '2026-12-27T00:00:00Z'
+  template_groups:
+    - uuid: 19b7cd5f04b84110a2c18c7b5c5b7e36
+      name: Templates/Compliance
+  templates:
+    - uuid: d2a10fc467b84219b87c9226a4ff2901
+      template: 'Template NIS2 Windows Compliance Active'
+      name: 'Template NIS2 Windows Compliance (Active)'
+      description: |
+        ISO/IEC 27001:2022 & NIS2 (ACN Det. 379907/2025 - Annex 1 & 3) Windows Server / AD compliance template via Zabbix Agent 2 Active Checks (10051/TCP).
+        Monitors:
+        - Wazuh Agent service state (DE.CM-01, PR.PS-04 / ISO A.8.16)
+        - Antimalware / EDR service state (DE.CM-09 / ISO A.8.7)
+        - NTP clock drift & active agent heartbeat (ISO A.8.17, DE.CM-01 / IS-3)
+        - System drive (C:) capacity thresholds 85%/95% (ISO A.8.6 / IS-3 prevention)
+      groups:
+        - name: Templates/Compliance
+      macros:
+        - macro: '{$WAZUH.WIN.SERVICE}'
+          value: 'WazuhSvc'
+          description: 'Windows short service name for the Wazuh SIEM/XDR agent'
+        - macro: '{$AV.WIN.SERVICE}'
+          value: 'WinDefend'
+          description: 'Windows short service name for Antimalware/EDR (default: Windows Defender; override for third-party EDR)'
+        - macro: '{$CLOCK.DRIFT.MAX}'
+          value: '5'
+          description: 'Maximum allowed NTP clock drift in seconds (ISO A.8.17)'
+        - macro: '{$AGENT.NODATA.TIME}'
+          value: '10m'
+          description: 'Maximum silence window before triggering host/agent unreachable alert (IS-3)'
+        - macro: '{$DISK.WARN.PCT}'
+          value: '85'
+          description: 'Warning threshold (%) for C: drive usage (ISO A.8.6)'
+        - macro: '{$DISK.CRIT.PCT}'
+          value: '95'
+          description: 'High/Critical threshold (%) for C: drive usage (ISO A.8.6)'
+      items:
+        - uuid: be16bfc4bba6462bac297e6adff97a92
+          name: 'Wazuh Agent Service State'
+          type: ZABBIX_ACTIVE
+          key: 'service.info[{$WAZUH.WIN.SERVICE},state]'
+          delay: 5m
+          history: 30d
+          trends: 90d
+          description: 'Returns numeric Windows service state (0 = Running, 6 = Stopped, 255 = Service not found).'
+          tags:
+            - tag: compliance
+              value: 'NIS2-DE.CM-01'
+            - tag: compliance
+              value: 'NIS2-PR.PS-04'
+            - tag: iso27001
+              value: 'A.8.16'
+          triggers:
+            - uuid: 6f8924f872f946efb62b5364c74ac911
+              expression: 'last(/Template NIS2 Windows Compliance Active/service.info[{$WAZUH.WIN.SERVICE},state])<>0'
+              name: 'Wazuh Agent ({$WAZUH.WIN.SERVICE}) is NOT running on {HOST.NAME} (NIS2 DE.CM-01 / ISO A.8.16)'
+              priority: HIGH
+              description: 'Security event collection from this Windows Server / Domain Controller is interrupted. Verify service status immediately (Garante AdS / PR.PS-04).'
+              tags:
+                - tag: compliance
+                  value: 'NIS2-DE.CM-01'
+                - tag: iso27001
+                  value: 'A.8.16'
+
+        - uuid: ffe5ed7ed50943a8a5d3dea2438c6714
+          name: 'Antimalware / EDR Service State'
+          type: ZABBIX_ACTIVE
+          key: 'service.info[{$AV.WIN.SERVICE},state]'
+          delay: 5m
+          history: 30d
+          trends: 90d
+          description: 'Returns numeric Windows service state for Antimalware/EDR protection (0 = Running, 6 = Stopped, 255 = Service not found).'
+          tags:
+            - tag: compliance
+              value: 'NIS2-DE.CM-09'
+            - tag: iso27001
+              value: 'A.8.7'
+          triggers:
+            - uuid: 07c1c668bf24466ca0bb27a9f0313acf
+              expression: 'last(/Template NIS2 Windows Compliance Active/service.info[{$AV.WIN.SERVICE},state])<>0'
+              name: 'Antimalware/EDR ({$AV.WIN.SERVICE}) is NOT running on {HOST.NAME} (NIS2 DE.CM-09 / ISO A.8.7)'
+              priority: HIGH
+              description: 'Endpoint/server malware protection service is stopped or missing. Investigate immediately for potential tampering or ransomware activity (IS-2).'
+              tags:
+                - tag: compliance
+                  value: 'NIS2-DE.CM-09'
+                - tag: nis2_incident
+                  value: 'IS-2'
+                - tag: iso27001
+                  value: 'A.8.7'
+
+        - uuid: b1ed6f4c4ac643209143900ba4cb5662
+          name: 'System Local Time (UTC - Compliance)'
+          type: ZABBIX_ACTIVE
+          key: 'system.localtime[utc]'
+          delay: 5m
+          history: 30d
+          trends: 90d
+          units: unixtime
+          description: 'Verifies Windows W32Time / AD NTP synchronization (A.8.17) and serves as active agent heartbeat without colliding with official OS templates.'
+          tags:
+            - tag: compliance
+              value: 'NIS2-PR.PS-04'
+            - tag: iso27001
+              value: 'A.8.17'
+          triggers:
+            - uuid: e0999df30aa243fdb4c9b760fc7a0f61
+              expression: 'fuzzytime(/Template NIS2 Windows Compliance Active/system.localtime[utc],{$CLOCK.DRIFT.MAX})=0'
+              name: 'Clock drift > {$CLOCK.DRIFT.MAX}s detected on {HOST.NAME} (ISO A.8.17 / PR.PS-04)'
+              priority: WARNING
+              description: 'Windows host clock drifted beyond allowed tolerance. Verify W32Time / PDC Emulator NTP sync to preserve Kerberos and forensic log alignment.'
+              tags:
+                - tag: compliance
+                  value: 'NIS2-PR.PS-04'
+                - tag: iso27001
+                  value: 'A.8.17'
+            - uuid: 3585c39ab84d45a9aa8123ccb4f8b531
+              expression: 'nodata(/Template NIS2 Windows Compliance Active/system.localtime[utc],{$AGENT.NODATA.TIME})=1'
+              name: 'No active telemetry from {HOST.NAME} for {$AGENT.NODATA.TIME} (NIS2 IS-3 / DE.CM-01)'
+              priority: HIGH
+              description: 'No active check data received from Zabbix Agent 2. Verify server availability, network connectivity, and evaluate potential IS-3 service disruption.'
+              tags:
+                - tag: compliance
+                  value: 'NIS2-DE.CM-01'
+                - tag: nis2_incident
+                  value: 'IS-3'
+                - tag: iso27001
+                  value: 'A.8.16'
+
+        - uuid: 2edf8f29f65a4e80a000335d2bfe066f
+          name: 'System Drive (C:) Space Utilization (%)'
+          type: ZABBIX_ACTIVE
+          key: 'vfs.fs.size[C:,pused]'
+          delay: 5m
+          history: 30d
+          trends: 90d
+          value_type: FLOAT
+          units: '%'
+          description: 'Monitors Windows system volume capacity to prevent AD/application outages and Event Log truncation (TECH-BRIDGE-02).'
+          tags:
+            - tag: compliance
+              value: 'NIS2-DE.CM-01'
+            - tag: iso27001
+              value: 'A.8.6'
+          triggers:
+            - uuid: ed969cf3910d4df2ab42f87b7a3a68cd
+              expression: 'last(/Template NIS2 Windows Compliance Active/vfs.fs.size[C:,pused])>={$DISK.CRIT.PCT}'
+              name: 'Critical disk saturation (>= {$DISK.CRIT.PCT}%) on C: of {HOST.NAME} (ISO A.8.6 / IS-3 risk)'
+              priority: HIGH
+              description: 'System drive C: reached critical capacity. Immediate intervention required to prevent service downtime (IS-3) and Windows Event Log loss.'
+              tags:
+                - tag: compliance
+                  value: 'NIS2-DE.CM-01'
+                - tag: nis2_incident
+                  value: 'IS-3'
+                - tag: iso27001
+                  value: 'A.8.6'
+            - uuid: e39cf88248de422082f74eaf580a3e50
+              expression: 'last(/Template NIS2 Windows Compliance Active/vfs.fs.size[C:,pused])>={$DISK.WARN.PCT}'
+              name: 'High disk usage (>= {$DISK.WARN.PCT}%) on C: of {HOST.NAME} (ISO A.8.6)'
+              priority: WARNING
+              description: 'System drive C: usage exceeded warning threshold. Plan cleanup or volume expansion.'
+              dependencies:
+                - name: 'Critical disk saturation (>= {$DISK.CRIT.PCT}%) on C: of {HOST.NAME} (ISO A.8.6 / IS-3 risk)'
+                  expression: 'last(/Template NIS2 Windows Compliance Active/vfs.fs.size[C:,pused])>={$DISK.CRIT.PCT}'
+              tags:
+                - tag: compliance
+                  value: 'NIS2-DE.CM-01'
+                - tag: iso27001
+                  value: 'A.8.6'

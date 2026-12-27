@@ -45,3 +45,21 @@ First stable (*audit-ready*) release of the **Compliance-as-Code** toolkit for I
 * **`LICENSE.md`:** Dual-licensing (**CC BY-SA 4.0** for documentation + **MIT** for scripts/CSV/CI) with an explicit corporate/SME adoption note clarifying that internal use in private repositories carries no publication obligation.
 * **`.gitignore` & `.gitattributes`:** Anti-leak protection for private files/exports and `LF` line-ending normalization across all Markdown, YAML, and CSV files.
 * **`.github/`:** PR and Issue templates with anti-leak checklists and a GitHub Actions workflow (`.github/workflows/lint.yml`) automatically validating YAML frontmatter, UTF-8 CSV syntax, the 93 SoA Annex A controls, and internal Markdown links.
+
+---
+
+## [1.1.0] - 2026-12-27
+
+Adds executable, MIT-licensed **Compliance-as-Code** technical snippets to bridge governance documentation with automated SIEM detection, active monitoring, and read-only baseline auditing, along with expanded CI validation.
+
+### Added
+* **`04-technical-bridge/snippets/README.md`:** Inventory, ISO/IEC 27001:2022 & NIS2/ACN (Annex 1 & 3) mapping, and deployment/verification instructions for all executable technical artifacts.
+* **`04-technical-bridge/snippets/wazuh/local_rules_nis2_iso27001.xml`:** 9 custom Wazuh SIEM rules (`100101`–`100109`) covering SSH/`sudo` auditing (*Garante Privacy System Administrators Provision 27/11/2008*, `A.8.15`, `PR.PS-04`), direct `root` SSH login alerts (`A.8.2`, `DE.CM-01`), SSH/sudoers FIM (`550`/`553`/`554` covering `.d/` drop-ins, `A.8.9`), Windows AD privileged group changes (`4728`/`4732`), Security Event Log clearing (`1102`), new accounts (`4720`), Wazuh agent disconnection (`504`), and high-frequency FIM burst correlation for ransomware / `IS-2` detection (`T1486`).
+* **`04-technical-bridge/snippets/zabbix/template_nis2_linux_compliance.yaml`:** Collision-safe Zabbix 6.4 / 7.0+ **Active Checks (`10051/TCP`)** Linux template (strict UUIDv4, native `systemd.unit.info`, customizable macros) monitoring `wazuh-agent.service` (`DE.CM-01`, `A.8.16`), NTP clock drift `> 5s` (`A.8.17`), active heartbeat (`IS-3`), and `/` capacity (`85%`/`95%`, `A.8.6`).
+* **`04-technical-bridge/snippets/zabbix/template_nis2_windows_compliance.yaml`:** Collision-safe Zabbix 6.4 / 7.0+ **Active Checks (`10051/TCP`)** Windows Server / AD template monitoring `WazuhSvc`, Antimalware/EDR (`WinDefend`, `DE.CM-09`, `A.8.7`), NTP drift, active heartbeat (`IS-3`), and `C:` capacity (`85%`/`95%`).
+* **`04-technical-bridge/snippets/ansible/verify_linux_baseline.yml` & `inventory.ini.example`:** Non-destructive, `--check`-safe read-only Ansible audit playbook verifying core OpenSSH hardening and MFA (`sshd -T`), Wazuh/Zabbix agents, active host firewall (`ufw`/`nftables`/`firewalld`), NTP synchronization, and optional UTF-8 CSV report export for internal audits (`AUD-YYYY-XX`).
+* **`04-technical-bridge/snippets/windows/audit_ad_baseline.ps1`:** Read-only Active Directory PowerShell audit script extracting privileged group members (`Domain/Enterprise/Schema Admins`, `Administrators`, `Backup Operators`), enabled accounts inactive `> 90d` (excluding newly created accounts), `PasswordNeverExpires`/`PasswordNotRequired` flags, Default Domain Password Policy, and Fine-Grained Password Policies (PSOs), with optional CSV export (`PROC-04` / `AUD-YYYY-XX`).
+* **`04-technical-bridge/snippets/backup/verify_pbs_immutability.sh`:** Read-only Bash audit script for Proxmox Backup Server (PBS) verifying datastore capacity, append-only token ACLs (`DatastoreBackup`), Verify/Sync/Prune jobs, and recent task status (`PROC-02`, `PR.DS-11`, `RC.RP-01`).
+
+### Changed
+* **CI & Repository Hygiene:** Upgraded `.github/workflows/lint.yml` (CRLF-safe frontmatter check, exact 93 SoA control verification, Wazuh XML + Annex 1 guard, Zabbix strict UUIDv4 validation, Ansible YAML check, and anti-leak guard), added explicit `LF`/`CRLF` rules in `.gitattributes`, restored `.gitignore` with snippet anti-leak patterns, and cross-linked the new snippets across `02-procedures/`, `04-technical-bridge/`, `99-templates/`, `README.md`, and `README.it.md`.

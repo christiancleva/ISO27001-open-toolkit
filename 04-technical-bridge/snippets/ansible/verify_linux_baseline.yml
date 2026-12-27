@@ -1,0 +1,119 @@
+---
+# License: MIT
+# Mode: Strictly Read-Only (makes no changes to target Linux hosts; safe with --check)
+# Usage:
+#   ansible-playbook -i inventory.ini verify_linux_baseline.yml
+#   ansible-playbook -i inventory.ini verify_linux_baseline.yml -e "audit_report_dir=./private"
+- name: Verify ISO 27001 / NIS2 Linux Security Baseline (Read-Only Audit)
+  hosts: linux_servers
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Read effective OpenSSH server configuration (sshd -T)
+      ansible.builtin.command: sshd -T
+      register: sshd_effective
+      changed_when: false
+      check_mode: false
+
+    - name: Check core OpenSSH hardening parameters (TECH-BRIDGE-01 / A.8.2 / A.8.9)
+      ansible.builtin.assert:
+        that:
+          - "'permitrootlogin no' in sshd_effective.stdout_lines"
+          - "'passwordauthentication no' in sshd_effective.stdout_lines"
+          - "'pubkeyauthentication yes' in sshd_effective.stdout_lines"
+          - "'usepam yes' in sshd_effective.stdout_lines"
+          - "'x11forwarding no' in sshd_effective.stdout_lines"
+          - "'allowagentforwarding no' in sshd_effective.stdout_lines"
+        fail_msg: "Core SSH hardening non-compliant on {{ inventory_hostname }}!"
+        success_msg: "Core SSH hardening verified compliant on {{ inventory_hostname }}."
+      ignore_errors: true
+      register: ssh_core_check
+
+    - name: Check OpenSSH MFA enforcement (TECH-BRIDGE-01 / PR.AA-03 / A.8.5)
+      ansible.builtin.assert:
+        that:
+          - "'kbdinteractiveauthentication yes' in sshd_effective.stdout_lines"
+          - "sshd_effective.stdout_lines | select('match', '^authenticationmethods .*publickey,keyboard-interactive') | list | length > 0"
+        fail_msg: "SSH MFA (publickey + keyboard-interactive) NOT enforced on {{ inventory_hostname }}!"
+        success_msg: "SSH MFA verified enforced on {{ inventory_hostname }}."
+      ignore_errors: true
+      register: ssh_mfa_check
+
+    - name: Gather systemd service facts
+      ansible.builtin.service_facts:
+
+    - name: Verify Wazuh Agent and Zabbix Agent2 are running (DE.CM-01 / A.8.16)
+      ansible.builtin.assert:
+        that:
+          - "(ansible_facts.services['wazuh-agent.service'] | default({})).state | default('missing') == 'running'"
+          - "(ansible_facts.services['zabbix-agent2.service'] | default({})).state | default('missing') == 'running'"
+        fail_msg: "Monitoring agent(s) missing or stopped on {{ inventory_hostname }}!"
+        success_msg: "Wazuh & Zabbix agents running on {{ inventory_hostname }}."
+      ignore_errors: true
+      register: monitoring_check
+
+    - name: Verify a host firewall service is active (ufw / nftables / firewalld) (A.8.20 / PR.IR-01)
+      ansible.builtin.assert:
+        that:
+          - >-
+            ((ansible_facts.services['ufw.service'] | default({})).state | default('missing') == 'running') or
+            ((ansible_facts.services['nftables.service'] | default({})).state | default('missing') == 'running') or
+            ((ansible_facts.services['firewalld.service'] | default({})).state | default('missing') == 'running')
+        fail_msg: "No active host firewall service (ufw/nftables/firewalld) detected on {{ inventory_hostname }}!"
+        success_msg: "Host firewall service verified active on {{ inventory_hostname }}."
+      ignore_errors: true
+      register: firewall_check
+
+    - name: Check NTP synchronization status (A.8.17 / PR.PS-04)
+      ansible.builtin.command: timedatectl show -p NTPSynchronized --value
+      register: ntp_status
+      changed_when: false
+      failed_when: false
+      check_mode: false
+
+    - name: Build normalized compliance result fact per host
+      ansible.builtin.set_fact:
+        audit_summary:
+          host: "{{ inventory_hostname }}"
+          os: "{{ ansible_distribution }} {{ ansible_distribution_version }}"
+          ssh_core: "{{ 'PASS' if not (ssh_core_check.failed | default(true)) else 'FAIL' }}"
+          ssh_mfa: "{{ 'PASS' if not (ssh_mfa_check.failed | default(true)) else 'FAIL' }}"
+          monitoring: "{{ 'PASS' if not (monitoring_check.failed | default(true)) else 'FAIL' }}"
+          firewall: "{{ 'PASS' if not (firewall_check.failed | default(true)) else 'FAIL' }}"
+          ntp: "{{ 'PASS' if (ntp_status.stdout | default('') | trim) == 'yes' else 'FAIL' }}"
+
+    - name: Print concise audit summary per host
+      ansible.builtin.debug:
+        msg:
+          - "Host: {{ audit_summary.host }} ({{ audit_summary.os }})"
+          - "SSH Core Hardening (TECH-BRIDGE-01 / A.8.2): {{ audit_summary.ssh_core }}"
+          - "SSH MFA Enforcement (PR.AA-03 / A.8.5): {{ audit_summary.ssh_mfa }}"
+          - "SIEM & Monitoring Agents (DE.CM-01 / A.8.16): {{ audit_summary.monitoring }}"
+          - "Host Firewall Active (PR.IR-01 / A.8.20): {{ audit_summary.firewall }}"
+          - "NTP Synchronized (A.8.17 / PR.PS-04): {{ audit_summary.ntp }}"
+
+    - name: Ensure local private audit report directory exists (optional export)
+      ansible.builtin.file:
+        path: "{{ audit_report_dir }}"
+        state: directory
+        mode: "0750"
+      delegate_to: localhost
+      become: false
+      run_once: true
+      when: audit_report_dir is defined and audit_report_dir | length > 0
+
+    - name: Export CSV audit evidence to local private directory (optional)
+      ansible.builtin.copy:
+        dest: "{{ audit_report_dir }}/linux-baseline-audit-{{ ansible_date_time.date }}.csv"
+        mode: "0640"
+        content: |
+          host,os,ssh_core,ssh_mfa,monitoring_agents,host_firewall,ntp_sync
+          {% for h in ansible_play_hosts_all %}
+          {% set s = hostvars[h].audit_summary | default({'host': h, 'os': 'UNREACHABLE', 'ssh_core': 'FAIL', 'ssh_mfa': 'FAIL', 'monitoring': 'FAIL', 'firewall': 'FAIL', 'ntp': 'FAIL'}) %}
+          {{ s.host }},{{ s.os }},{{ s.ssh_core }},{{ s.ssh_mfa }},{{ s.monitoring }},{{ s.firewall }},{{ s.ntp }}
+          {% endfor %}
+      delegate_to: localhost
+      become: false
+      run_once: true
+      when: audit_report_dir is defined and audit_report_dir | length > 0

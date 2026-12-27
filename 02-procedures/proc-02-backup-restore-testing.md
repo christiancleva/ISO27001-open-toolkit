@@ -22,6 +22,7 @@ related_docs:
 technical_bridge:
   - ../04-technical-bridge/immutable-backup-proxmox-pbs.md
   - ../04-technical-bridge/immutable-backup-veeam-m365.md
+  - ../04-technical-bridge/snippets/backup/verify_pbs_immutability.sh
 ---
 
 # [PROC-02] — Verifica Integrità e Test Trimestrale di Ripristino Backup
@@ -59,7 +60,7 @@ flowchart LR
 
 ### Fase 1 — Preparazione e Selezione Target
 1. Selezionare a rotazione un asset critico da `../03-registers/reg-01-critical-assets.csv` (es. Q1: Domain Controller / AD; Q2: File Server / ERP; Q3: Configurazione Firewall `config.xml` + Database; Q4: Replica Off-Site PBS/Veeam).
-2. Verificare che l'ultimo job automatico di verifica integrità (`PBS Verify` / `Veeam Health Check`) non riporti errori.
+2. Verificare che l'ultimo job automatico di verifica integrità (`PBS Verify` / `Veeam Health Check`) non riporti errori *(su Proxmox PBS è possibile automatizzare la raccolta evidenze con [`../04-technical-bridge/snippets/backup/verify_pbs_immutability.sh`](../04-technical-bridge/snippets/backup/verify_pbs_immutability.sh))*.
 3. Annotare l'**orario di inizio test** (per il calcolo dell'RTO) e il timestamp dell'ultimo snapshot disponibile (per la verifica dell'RPO).
 
 ### Fase 2 — Esecuzione del Ripristino Isolato

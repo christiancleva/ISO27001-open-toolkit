@@ -28,7 +28,7 @@ related_docs:
 ### 1.1 Programma di Audit (`9.2.2(a)`)
 * **Frequenza Pianificata:** Almeno **annuale** (prima del Riesame della Direzione), con eventuali audit straordinari a seguito di incidenti significativi (`IS-1/2/3`) o modifiche sostanziali del perimetro.
 * **Copertura del Ciclo:** Copertura **annuale integrale** di tutte le Clausole 4–10 e delle 37 misure base ACN; copertura **annuale** (o su ciclo triennale per aree a basso rischio) di tutti i controlli applicabili dell'Annex A (`soa-iso27001-nis2.csv`).
-* **Metodi e Criteri di Campionamento:** Interviste al personale chiave, esame documentale (policy, registri, verbali) e verifiche tecniche a campione (*walkthrough* su configurazioni reali, export GLPI/AD/Wazuh/PBS, log di restore e ticket). Campione selezionato in base a criticità NIS2 (`ISO+NIS2` / `Shared-NIS2`), rischi alti in `reg-02` e risultati degli audit precedenti.
+* **Metodi e Criteri di Campionamento:** Interviste al personale chiave, esame documentale (policy, registri, verbali) e verifiche tecniche a campione (*walkthrough* su configurazioni reali, export GLPI/AD/Wazuh/PBS, log di restore e ticket, supportati dagli script read-only in [`../04-technical-bridge/snippets/`](../04-technical-bridge/snippets/README.md): `verify_linux_baseline.yml`, `audit_ad_baseline.ps1`, `verify_pbs_immutability.sh`). Campione selezionato in base a criticità NIS2 (`ISO+NIS2` / `Shared-NIS2`), rischi alti in `reg-02` e risultati degli audit precedenti.
 
 ### 1.2 Dati della Sessione di Audit
 * **Data/e di svolgimento:** `YYYY-MM-DD`

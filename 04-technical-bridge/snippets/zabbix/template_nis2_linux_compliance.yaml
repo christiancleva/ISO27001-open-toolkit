@@ -1,0 +1,146 @@
+# License: MIT
+# Compatible with: Zabbix 6.4 and Zabbix 7.0+ (Active Checks on 10051/TCP TLS/PSK)
+# Requires: zabbix-agent2 (native systemd plugin)
+# Collision-safe: designed to coexist alongside official "Linux by Zabbix agent active" template.
+zabbix_export:
+  version: '6.4'
+  date: '2026-12-27T00:00:00Z'
+  template_groups:
+    - uuid: 19b7cd5f04b84110a2c18c7b5c5b7e36
+      name: Templates/Compliance
+  templates:
+    - uuid: 1f85777bb765466e9e8976d755018484
+      template: 'Template NIS2 Linux Compliance Active'
+      name: 'Template NIS2 Linux Compliance (Active)'
+      description: |
+        ISO/IEC 27001:2022 & NIS2 (ACN Det. 379907/2025 - Annex 1 & 3) Linux compliance template via Zabbix Agent 2 Active Checks (10051/TCP).
+        Monitors:
+        - Wazuh Agent systemd unit status (DE.CM-01, PR.PS-04 / ISO A.8.16)
+        - NTP clock drift & active agent heartbeat (ISO A.8.17, DE.CM-01 / IS-3)
+        - Root filesystem capacity thresholds 85%/95% (ISO A.8.6 / IS-3 prevention)
+      groups:
+        - name: Templates/Compliance
+      macros:
+        - macro: '{$WAZUH.SERVICE}'
+          value: 'wazuh-agent.service'
+          description: 'Systemd unit name of the Wazuh SIEM/XDR agent'
+        - macro: '{$CLOCK.DRIFT.MAX}'
+          value: '5'
+          description: 'Maximum allowed NTP clock drift in seconds (ISO A.8.17)'
+        - macro: '{$AGENT.NODATA.TIME}'
+          value: '10m'
+          description: 'Maximum silence window before triggering host/agent unreachable alert (IS-3)'
+        - macro: '{$DISK.WARN.PCT}'
+          value: '85'
+          description: 'Warning threshold (%) for root filesystem usage (ISO A.8.6)'
+        - macro: '{$DISK.CRIT.PCT}'
+          value: '95'
+          description: 'High/Critical threshold (%) for root filesystem usage (ISO A.8.6)'
+      items:
+        - uuid: e3ee73e403cf4706ba9dd0f9a935b1e9
+          name: 'Wazuh Agent Service Status'
+          type: ZABBIX_ACTIVE
+          key: 'systemd.unit.info[{$WAZUH.SERVICE},ActiveState]'
+          delay: 5m
+          history: 30d
+          trends: '0'
+          value_type: CHAR
+          description: 'Checks that the Wazuh SIEM agent systemd unit is active via native Zabbix Agent 2 systemd plugin.'
+          tags:
+            - tag: compliance
+              value: 'NIS2-DE.CM-01'
+            - tag: compliance
+              value: 'NIS2-PR.PS-04'
+            - tag: iso27001
+              value: 'A.8.16'
+          triggers:
+            - uuid: d90d671dbb1040bcab1555992e00aaff
+              expression: 'last(/Template NIS2 Linux Compliance Active/systemd.unit.info[{$WAZUH.SERVICE},ActiveState])<>"active"'
+              name: 'Wazuh Agent ({$WAZUH.SERVICE}) is NOT active on {HOST.NAME} (NIS2 DE.CM-01 / ISO A.8.16)'
+              priority: HIGH
+              description: 'Security telemetry (SIEM/FIM) from this Linux host is interrupted. Verify service status immediately to preserve log continuity (Garante AdS / PR.PS-04).'
+              tags:
+                - tag: compliance
+                  value: 'NIS2-DE.CM-01'
+                - tag: iso27001
+                  value: 'A.8.16'
+
+        - uuid: 837a791191294738be14f5f724064fd8
+          name: 'System Local Time (UTC - Compliance)'
+          type: ZABBIX_ACTIVE
+          key: 'system.localtime[utc]'
+          delay: 5m
+          history: 30d
+          trends: 90d
+          units: unixtime
+          description: 'Verifies NTP time synchronization (A.8.17) and serves as active agent heartbeat without colliding with official OS templates.'
+          tags:
+            - tag: compliance
+              value: 'NIS2-PR.PS-04'
+            - tag: iso27001
+              value: 'A.8.17'
+          triggers:
+            - uuid: 057891618a774fd5b073f18ef8f94d2d
+              expression: 'fuzzytime(/Template NIS2 Linux Compliance Active/system.localtime[utc],{$CLOCK.DRIFT.MAX})=0'
+              name: 'Clock drift > {$CLOCK.DRIFT.MAX}s detected on {HOST.NAME} (ISO A.8.17 / PR.PS-04)'
+              priority: WARNING
+              description: 'Host clock drifted beyond allowed tolerance. Check chrony/systemd-timesyncd to maintain forensic log timeline accuracy.'
+              tags:
+                - tag: compliance
+                  value: 'NIS2-PR.PS-04'
+                - tag: iso27001
+                  value: 'A.8.17'
+            - uuid: 13f06a1275f4482d98d1cfcd307693bb
+              expression: 'nodata(/Template NIS2 Linux Compliance Active/system.localtime[utc],{$AGENT.NODATA.TIME})=1'
+              name: 'No active telemetry from {HOST.NAME} for {$AGENT.NODATA.TIME} (NIS2 IS-3 / DE.CM-01)'
+              priority: HIGH
+              description: 'No active check data received from Zabbix Agent 2. Verify host availability, network connectivity, and evaluate potential IS-3 service disruption.'
+              tags:
+                - tag: compliance
+                  value: 'NIS2-DE.CM-01'
+                - tag: nis2_incident
+                  value: 'IS-3'
+                - tag: iso27001
+                  value: 'A.8.16'
+
+        - uuid: 9692687224194a7387646ed83092b002
+          name: 'Root Filesystem Space Utilization (%)'
+          type: ZABBIX_ACTIVE
+          key: 'vfs.fs.size[/,pused]'
+          delay: 5m
+          history: 30d
+          trends: 90d
+          value_type: FLOAT
+          units: '%'
+          description: 'Monitors root partition capacity to prevent service outages, log loss, or silent backup failures (TECH-BRIDGE-02).'
+          tags:
+            - tag: compliance
+              value: 'NIS2-DE.CM-01'
+            - tag: iso27001
+              value: 'A.8.6'
+          triggers:
+            - uuid: 76fa8118600a461992e9c18241c11103
+              expression: 'last(/Template NIS2 Linux Compliance Active/vfs.fs.size[/,pused])>={$DISK.CRIT.PCT}'
+              name: 'Critical disk saturation (>= {$DISK.CRIT.PCT}%) on / of {HOST.NAME} (ISO A.8.6 / IS-3 risk)'
+              priority: HIGH
+              description: 'Root filesystem usage reached critical capacity. Immediate intervention required to prevent service downtime (IS-3) and log truncation.'
+              tags:
+                - tag: compliance
+                  value: 'NIS2-DE.CM-01'
+                - tag: nis2_incident
+                  value: 'IS-3'
+                - tag: iso27001
+                  value: 'A.8.6'
+            - uuid: a41c7025b6a24bcfb18247c976880356
+              expression: 'last(/Template NIS2 Linux Compliance Active/vfs.fs.size[/,pused])>={$DISK.WARN.PCT}'
+              name: 'High disk usage (>= {$DISK.WARN.PCT}%) on / of {HOST.NAME} (ISO A.8.6)'
+              priority: WARNING
+              description: 'Root filesystem usage exceeded warning threshold. Plan cleanup or storage expansion.'
+              dependencies:
+                - name: 'Critical disk saturation (>= {$DISK.CRIT.PCT}%) on / of {HOST.NAME} (ISO A.8.6 / IS-3 risk)'
+                  expression: 'last(/Template NIS2 Linux Compliance Active/vfs.fs.size[/,pused])>={$DISK.CRIT.PCT}'
+              tags:
+                - tag: compliance
+                  value: 'NIS2-DE.CM-01'
+                - tag: iso27001
+                  value: 'A.8.6'

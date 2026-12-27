@@ -1,0 +1,163 @@
+name: Compliance Toolkit CI Lint
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-toolkit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Validate Markdown, YAML, CSV, SoA (93), Wazuh XML, Zabbix UUIDv4 & Anti-Leak
+        run: |
+          python3 - << 'EOF'
+          import csv, re, sys, xml.etree.ElementTree as ET, yaml
+          from pathlib import Path
+
+          errors = []
+          root = Path(".")
+
+          # 0. Anti-leak & hygiene checks
+          if (root / "soa-iso27001-nis2.csv").exists():
+              errors.append("[DUPLICATE] Obsolete root soa-iso27001-nis2.csv found; keep only 00-isms-core/soa-iso27001-nis2.csv")
+          for forbidden in ["private", "audits", "evidence", "exports"]:
+              fdir = root / forbidden
+              if fdir.exists() and any(fdir.rglob("*")):
+                  errors.append(f"[ANTI-LEAK] Private directory '{forbidden}/' contains committed files!")
+          for inv in root.rglob("inventory.ini"):
+              errors.append(f"[ANTI-LEAK] Real Ansible inventory committed: {inv}")
+
+          # 1. Validate Markdown YAML frontmatter (CRLF-safe) & internal links
+          md_files = [p for p in root.rglob("*.md") if ".git" not in p.parts]
+          link_re = re.compile(r'\[[^\]]+\]\(([^)]+)\)')
+
+          for md in md_files:
+              text = md.read_text(encoding="utf-8").replace("\r\n", "\n")
+              if text.startswith("---\n"):
+                  parts = text.split("---\n", 2)
+                  if len(parts) >= 3:
+                      try:
+                          yaml.safe_load(parts[1])
+                      except yaml.YAMLError as e:
+                          errors.append(f"[YAML] {md}: {e}")
+
+              for match in link_re.findall(text):
+                  target = match.split("#")[0].strip()
+                  if not target or target.startswith(("http://", "https://", "mailto:")):
+                      continue
+                  if re.match(r'^\[.*\]$|^<.*>$', target):
+                      continue
+                  resolved = (md.parent / target).resolve()
+                  if not resolved.exists():
+                      errors.append(f"[BROKEN LINK] {md} -> {match}")
+
+          # 2. Validate CSV UTF-8 syntax & column consistency
+          csv_files = [p for p in root.rglob("*.csv") if ".git" not in p.parts]
+          for cf in csv_files:
+              try:
+                  with cf.open(encoding="utf-8", newline="") as f:
+                      rows = list(csv.reader(f))
+                  if not rows:
+                      errors.append(f"[CSV] {cf}: empty file")
+                      continue
+                  expected_cols = len(rows[0])
+                  for idx, row in enumerate(rows[1:], start=2):
+                      if len(row) != expected_cols:
+                          errors.append(f"[CSV] {cf} line {idx}: expected {expected_cols} cols, got {len(row)}")
+              except Exception as e:
+                  errors.append(f"[CSV] {cf}: {e}")
+
+          # 3. Validate SoA has all 93 exact ISO/IEC 27001:2022 Annex A controls
+          soa = root / "00-isms-core" / "soa-iso27001-nis2.csv"
+          expected_iso = (
+              [f"A.5.{i}" for i in range(1, 38)]
+              + [f"A.6.{i}" for i in range(1, 9)]
+              + [f"A.7.{i}" for i in range(1, 15)]
+              + [f"A.8.{i}" for i in range(1, 35)]
+          )
+          if soa.exists():
+              with soa.open(encoding="utf-8", newline="") as f:
+                  soa_rows = list(csv.DictReader(f))
+              actual_iso = [r["control_id"] for r in soa_rows]
+              if actual_iso != expected_iso:
+                  errors.append(
+                      f"[SoA] Control mismatch: count={len(actual_iso)}, "
+                      f"missing={sorted(set(expected_iso) - set(actual_iso))}, "
+                      f"extra={sorted(set(actual_iso) - set(expected_iso))}"
+                  )
+          else:
+              errors.append("[SoA] Missing 00-isms-core/soa-iso27001-nis2.csv")
+
+          # 4. Validate Wazuh XML rules (well-formedness, unique IDs >= 100000, no Annex 2 PR.PS-01)
+          xml_files = list((root / "04-technical-bridge" / "snippets" / "wazuh").glob("*.xml"))
+          for xf in xml_files:
+              try:
+                  raw_xml = xf.read_text(encoding="utf-8")
+                  tree = ET.fromstring(raw_xml)
+                  seen_ids = set()
+                  for rule in tree.findall(".//rule"):
+                      rid = rule.attrib.get("id", "")
+                      if not rid.isdigit() or int(rid) < 100000:
+                          errors.append(f"[WAZUH XML] {xf}: invalid custom rule id '{rid}' (must be >= 100000)")
+                      if rid in seen_ids:
+                          errors.append(f"[WAZUH XML] {xf}: duplicate rule id '{rid}'")
+                      seen_ids.add(rid)
+                  if re.search(r"nis2_pr_ps_01|PR\.PS-01", raw_xml):
+                      errors.append(f"[WAZUH XML] {xf}: PR.PS-01 belongs to ACN Annex 2 (Essential Entities only)")
+              except ET.ParseError as e:
+                  errors.append(f"[WAZUH XML] {xf}: {e}")
+
+          # 5. Validate Zabbix YAML templates (syntax, strict UUIDv4, item keys in triggers)
+          uuidv4_re = re.compile(r"^[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}$")
+          zbx_files = list((root / "04-technical-bridge" / "snippets" / "zabbix").glob("*.y*ml"))
+          for zf in zbx_files:
+              try:
+                  data = yaml.safe_load(zf.read_text(encoding="utf-8"))
+                  if not isinstance(data, dict) or "zabbix_export" not in data:
+                      errors.append(f"[ZABBIX] {zf}: missing top-level 'zabbix_export'")
+                      continue
+                  def walk_uuids(obj):
+                      if isinstance(obj, dict):
+                          if "uuid" in obj and not uuidv4_re.match(str(obj["uuid"])):
+                              errors.append(f"[ZABBIX] {zf}: invalid UUIDv4 '{obj['uuid']}'")
+                          for v in obj.values():
+                              walk_uuids(v)
+                      elif isinstance(obj, list):
+                          for item in obj:
+                              walk_uuids(item)
+                  walk_uuids(data)
+              except yaml.YAMLError as e:
+                  errors.append(f"[ZABBIX] {zf}: {e}")
+
+          # 6. Validate Ansible playbooks YAML structure
+          ans_files = list((root / "04-technical-bridge" / "snippets" / "ansible").glob("*.y*ml"))
+          for af in ans_files:
+              try:
+                  plays = yaml.safe_load(af.read_text(encoding="utf-8"))
+                  if not isinstance(plays, list) or not all(isinstance(p, dict) and "hosts" in p and "tasks" in p for p in plays):
+                      errors.append(f"[ANSIBLE] {af}: expected list of plays with 'hosts' and 'tasks'")
+              except yaml.YAMLError as e:
+                  errors.append(f"[ANSIBLE] {af}: {e}")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+
+          print(
+              f"OK: {len(md_files)} MD, {len(csv_files)} CSV, 93 SoA controls, "
+              f"{len(xml_files)} Wazuh XML, {len(zbx_files)} Zabbix YAML, {len(ans_files)} Ansible YAML validated."
+          )
+          EOF

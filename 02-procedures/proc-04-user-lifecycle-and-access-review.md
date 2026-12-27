@@ -29,6 +29,8 @@ related_docs:
 technical_bridge:
   - ../04-technical-bridge/hardening-linux-and-ad.md
   - ../04-technical-bridge/network-segmentation-firewall.md
+  - ../04-technical-bridge/snippets/windows/audit_ad_baseline.ps1
+  - ../04-technical-bridge/snippets/ansible/verify_linux_baseline.yml
 ---
 
 # [PROC-04] — Ciclo di Vita Utenti (Onboarding/Offboarding) e Access Review
@@ -77,7 +79,7 @@ flowchart LR
 3. **Cambio ruolo:** In caso di spostamento interno, rimuovere prima i vecchi permessi prima di assegnare i nuovi per evitare accumulo di privilegi (*privilege creep*).
 
 ### Fase 3 — Revisione Periodica degli Accessi (Access Review) (`A.5.18`, `A.8.2`)
-1. **Trimestrale (Privilegiati):** Esportare l'elenco dei membri di `Domain Admins`, `Administrators`, `/etc/sudoers` e degli account admin di Proxmox VE/PBS, Veeam, pfSense/OPNsense, Wazuh e M365 Global Admin.
+1. **Trimestrale (Privilegiati):** Esportare l'elenco dei membri di `Domain Admins`, `Administrators`, `/etc/sudoers` e degli account admin di Proxmox VE/PBS, Veeam, pfSense/OPNsense, Wazuh e M365 Global Admin *(per Active Directory e Linux sono disponibili gli script read-only [`../04-technical-bridge/snippets/windows/audit_ad_baseline.ps1`](../04-technical-bridge/snippets/windows/audit_ad_baseline.ps1) e [`../04-technical-bridge/snippets/ansible/verify_linux_baseline.yml`](../04-technical-bridge/snippets/ansible/verify_linux_baseline.yml))*.
 2. **Verifica:** Confrontare l'export con l'elenco del personale attivo autorizzato, verificando:
    * Assenza di account condivisi o ex dipendenti.
    * Rispetto del modello a 2 account (admin separato da utente standard).

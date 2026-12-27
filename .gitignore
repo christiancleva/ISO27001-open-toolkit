@@ -1,0 +1,53 @@
+# ==============================================================================
+# ISO/IEC 27001:2022 & NIS2 Open Toolkit — .gitignore (Anti-Leak & Hygiene)
+# ==============================================================================
+
+# --- Private Company Data, Audit Evidence & Exports (Anti-Leak) ---------------
+private/
+audits/
+evidence/
+exports/
+
+# Real Ansible inventories (keep *.example tracked)
+inventory.ini
+*.inventory.ini
+
+# Safety net for script CSV outputs if run outside private/
+ad-privileged-groups-*.csv
+ad-inactive-users-*.csv
+ad-weak-password-flags-*.csv
+ad-password-policy-*.csv
+ad-fine-grained-policies-*.csv
+linux-baseline-audit-*.csv
+
+# Secrets, keys, certificates & backup encryption files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.enc
+*.kdbx
+
+# --- Obsidian Vault Local State -----------------------------------------------
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+
+# --- LibreOffice / Microsoft Office Temp & Lock Files -------------------------
+.~lock.*
+~$*
+
+# --- OS, Editor & Python Artifacts --------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+__pycache__/
+*.pyc

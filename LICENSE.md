@@ -14,7 +14,7 @@ The **ShareAlike (SA)** clause of the CC BY-SA 4.0 license applies **exclusively
 
 ## 1. Documentation License — CC BY-SA 4.0
 
-Copyright (c) 2026 [Christian Cleva / christiancleva]
+Copyright (c) 2026 Christian Cleva (@christiancleva)
 
 All documentation, policies, procedures, registers, and narrative guides in this repository are licensed under the **Creative Commons Attribution-ShareAlike 4.0 International License**.
 
@@ -33,7 +33,7 @@ https://creativecommons.org/licenses/by-sa/4.0/legalcode
 
 ## 2. Code & Configurations License — MIT License
 
-Copyright (c) 2026 [Christian Cleva / christiancleva]
+Copyright (c) 2026 Christian Cleva (@christiancleva)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated technical configuration files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
