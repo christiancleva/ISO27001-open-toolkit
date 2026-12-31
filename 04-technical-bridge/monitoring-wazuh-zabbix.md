@@ -31,6 +31,9 @@ related_docs:
 
 # Security & Availability Monitoring: Wazuh + Zabbix
 
+> [!TIP]
+> **Step-by-Step Operational Playbooks ([`sysadmin-hardening-playbooks`](https://github.com/christiancleva/sysadmin-hardening-playbooks)):** [`SEC-SOC-01` Wazuh Manager](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/50-soc-monitoring/sec-soc-01-wazuh-manager.md) · [`SEC-SOC-02` Incident Response](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/50-soc-monitoring/sec-soc-02-incident-response-siem.md) · [`SEC-SOC-04` Zabbix & SLA](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/50-soc-monitoring/sec-soc-04-zabbix-monitoring-sla.md) · [`SEC-LNX-07` Linux Agent](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/10-linux-core/sec-lnx-07-logging-wazuh-agent.md) · [`SEC-WIN-05` Windows Agent & Sysmon](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/20-windows-core/sec-win-05-logging-wazuh-agent.md)
+
 This guide defines an open-source, dual-layer monitoring architecture designed to satisfy **ISO/IEC 27001:2022** logging/monitoring controls and **ACN Determination 379907/2025** requirements for Important Entities:
 
 * **Wazuh (SIEM / XDR / FIM):** Covers security event correlation, File Integrity Monitoring, malware/EDR telemetry, and centralized log retention (`PR.PS-04`, `DE.CM-01`, `DE.CM-09`).

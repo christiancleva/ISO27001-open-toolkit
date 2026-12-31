@@ -31,3 +31,18 @@ Starting with **v1.1.0**, the [`snippets/`](snippets/README.md) subdirectory pro
 | [`verify_pbs_immutability.sh`](snippets/backup/verify_pbs_immutability.sh) | Bash (Proxmox PBS) | Read-only audit script verifying PBS datastores, capacity, append-only token ACLs (`DatastoreBackup`), Verify/Sync/Prune jobs, and recent task status. | `A.5.30`, `A.8.6`, `A.8.13` / `PR.DS-11`, `RC.RP-01` |
 
 See [`snippets/README.md`](snippets/README.md) for deployment steps, `wazuh-logtest` validation, and read-only audit execution commands.
+
+---
+
+## Companion Operational Playbooks (`sysadmin-hardening-playbooks`)
+
+While this folder provides concise, audit-oriented technical bridges and **read-only verification snippets**, step-by-step system hardening commands, service-specific configurations, and rollback procedures live in the companion repository **[`sysadmin-hardening-playbooks`](https://github.com/christiancleva/sysadmin-hardening-playbooks)** (37 playbooks across 8 domains — see its [`compliance-matrix.csv`](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/compliance-matrix.csv)):
+
+| Technical Bridge | Operational Hardening Playbooks (`sysadmin-hardening-playbooks`) |
+| :--- | :--- |
+| **TECH-BRIDGE-01** | `SEC-HYP-01`, `SEC-LNX-01..05`, `SEC-STG-02`, `SEC-WIN-01..03`, `SEC-WIN-06`, `SEC-SVC-01..06`, `SEC-SVC-08..09`, `SEC-CLD-01` |
+| **TECH-BRIDGE-02** | `SEC-LNX-07`, `SEC-WIN-05`, `SEC-WIN-06`, `SEC-SOC-01`, `SEC-SOC-02`, `SEC-SOC-04` |
+| **TECH-BRIDGE-03** | `SEC-HYP-02`, `SEC-LNX-05`, `SEC-STG-01`, `SEC-SVC-07`, `SEC-SVC-09`, `SEC-NET-01..04`, `SEC-CLD-02` |
+| **TECH-BRIDGE-04** | `SEC-HYP-01`, `SEC-HYP-03`, `SEC-LNX-06`, `SEC-STG-01` |
+| **TECH-BRIDGE-05** | `SEC-STG-01`, `SEC-WIN-04`, `SEC-SVC-03`, `SEC-SVC-08`, `SEC-CLD-01`, `SEC-CLD-02` |
+| **TECH-BRIDGE-06** | `SEC-LNX-03`, `SEC-WIN-03`, `SEC-SVC-06`, `SEC-SOC-03` |

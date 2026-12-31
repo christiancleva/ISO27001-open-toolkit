@@ -1,8 +1,9 @@
-# ISO/IEC 27001:2022 & NIS2 Italia Open Toolkit (`v1.1.0`)
+# ISO/IEC 27001:2022 & NIS2 Italia Open Toolkit (`v1.2.0`)
 
-[![Versione](https://img.shields.io/badge/versione-1.1.0-blue.svg)]()
+[![Versione](https://img.shields.io/badge/versione-1.2.0-blue.svg)]()
 [![Standard](https://img.shields.io/badge/ISO%2FIEC-27001%3A2022%2FAmd%201%3A2024-green.svg)]()
 [![NIS2](https://img.shields.io/badge/NIS2%20Italia-D.Lgs.%20138%2F2024%20%7C%20ACN%20379907%2F2025-orange.svg)]()
+[![Companion](https://img.shields.io/badge/companion-sysadmin--hardening--playbooks-purple.svg)](https://github.com/christiancleva/sysadmin-hardening-playbooks)
 
 > 🇬🇧 **English version available here:** [`README.md`](README.md)
 
@@ -11,7 +12,7 @@ Un toolkit documentale e tecnico **open-source, snello e pronto per l'audit**, p
 ### Principi di Progettazione
 * **Architettura Policy "6+1":** 6 policy core che coprono il 100% dell'Annex A ISO 27001 e dell'Allegato 1 ACN (evitando 30–40 documenti ridondanti impossibili da riesaminare ogni anno in CdA ex Art. 23), più 1 Regolamento Dipendenti (`POL-07`) pronto da consegnare e far firmare in fase di onboarding HR.
 * **Overlay NIS2 Modulare:** Il core ISO/IEC 27001:2022 resta pulito e riutilizzabile; il "delta" normativo italiano (37 misure di base, calendario portale ACN, notifiche `IS-1`/`IS-2`/`IS-3`) è isolato in `05-nis2-italy-overlay/`.
-* **Ponte Tecnico & Compliance-as-Code (`v1.1.0`):** Ogni requisito di compliance è collegato a guide implementative reali su stack open-source o gratuiti (**Wazuh**, **Zabbix**, **pfSense/OPNsense**, **Proxmox VE/PBS**, **Veeam CE + M365**, **Greenbone/OpenVAS**) e a snippet eseguibili pronti all'uso in [`04-technical-bridge/snippets/`](04-technical-bridge/snippets/README.md) (regole XML Wazuh, template Zabbix Linux/Windows, playbook Ansible e script read-only AD/PBS).
+* **Ponte Tecnico & Compliance-as-Code (`v1.2.0`):** Ogni requisito di compliance è collegato a guide implementative reali su stack open-source o gratuiti (**Wazuh**, **Zabbix**, **pfSense/OPNsense**, **Proxmox VE/PBS**, **Veeam CE + M365**, **Greenbone/OpenVAS**) e a snippet eseguibili pronti all'uso in [`04-technical-bridge/snippets/`](04-technical-bridge/snippets/README.md) (regole XML Wazuh, template Zabbix Linux/Windows, playbook Ansible e script read-only AD/PBS). Per i runbook operativi di hardening passo-passo rivolti agli Amministratori di Sistema, vedi il repository companion **[`sysadmin-hardening-playbooks`](https://github.com/christiancleva/sysadmin-hardening-playbooks)** (37 playbook su 8 domini infrastrutturali).
 * **Pronto per Git e Obsidian:** Frontmatter YAML standardizzato in inglese su tutti i file Markdown e registri CSV visualizzabili direttamente su GitHub.
 
 ---
@@ -54,7 +55,7 @@ flowchart TB
 
 ---
 
-## Guida Rapida di Adozione (`v1.1.0`)
+## Guida Rapida di Adozione (`v1.2.0`)
 
 1. **Clona in un Repository Privato:** Non caricare mai IP pubblici reali, nominativi o registri dei rischi aziendali in un repository pubblico.
 2. **Definisci Perimetro, Rischi e KPI:** Personalizza `00-isms-core/isms-scope.md` (inclusa valutazione `Amd 1:2024`), `raci-governance-matrix.md`, `risk-assessment-methodology.md` e `isms-objectives-and-kpis.md`.

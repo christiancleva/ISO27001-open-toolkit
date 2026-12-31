@@ -63,3 +63,15 @@ Adds executable, MIT-licensed **Compliance-as-Code** technical snippets to bridg
 
 ### Changed
 * **CI & Repository Hygiene:** Upgraded `.github/workflows/lint.yml` (CRLF-safe frontmatter check, exact 93 SoA control verification, Wazuh XML + Annex 1 guard, Zabbix strict UUIDv4 validation, Ansible YAML check, and anti-leak guard), added explicit `LF`/`CRLF` rules in `.gitattributes`, restored `.gitignore` with snippet anti-leak patterns, and cross-linked the new snippets across `02-procedures/`, `04-technical-bridge/`, `99-templates/`, `README.md`, and `README.it.md`.
+
+---
+
+## [1.2.0] - 2026-12-31
+
+Introduces bidirectional integration with the companion operational hardening repository **[`sysadmin-hardening-playbooks`](https://github.com/christiancleva/sysadmin-hardening-playbooks)** (Governance ↔ Operations two-repo architecture) and aligns Italian NIS2 statutory citations across core governance artifacts.
+
+### Added
+* **Companion Repository Integration (`sysadmin-hardening-playbooks`):** Added companion badges, architectural references, and direct mappings from `04-technical-bridge/README.md` and all six technical guides (`TECH-BRIDGE-01` – `TECH-BRIDGE-06`) to the 37 step-by-step operational hardening playbooks (`SEC-HYP-*`, `SEC-LNX-*`, `SEC-STG-*`, `SEC-WIN-*`, `SEC-SVC-*`, `SEC-NET-*`, `SEC-SOC-*`, `SEC-CLD-*`), while keeping `00-isms-core/soa-iso27001-nis2.csv` cleanly decoupled for standalone toolkit adoption.
+
+### Fixed
+* **D.Lgs. 138/2024 Art. 24(2) Lettering:** Corrected Italian legislative references from `Art. 24.2.j` (EU Directive 2022/2555 Art. 21(2)(j) numbering) to **`Art. 24.2.l`** (MFA and secure communications; Italian statutory lettering omits `j`) in `00-isms-core/soa-iso27001-nis2.csv` (`A.5.17`, `A.6.7`, `A.8.5`), `01-policies/pol-02-access-control-and-iam.md`, `01-policies/README.md`, `02-procedures/proc-04-user-lifecycle-and-access-review.md`, and `04-technical-bridge/`.

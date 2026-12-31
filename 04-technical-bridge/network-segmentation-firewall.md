@@ -22,7 +22,7 @@ iso_27001_2022:
   - A.5.19
 nis2_relevant: true
 nis2_ref:
-  - D.Lgs. 138/2024 Art. 24.2.c, Art. 24.2.d, Art. 24.2.e, Art. 24.2.h, Art. 24.2.j
+  - D.Lgs. 138/2024 Art. 24.2.c, Art. 24.2.d, Art. 24.2.e, Art. 24.2.h, Art. 24.2.l
   - ACN Det. 379907/2025 - Annex 1 (PR.IR-01, PR.DS-02, PR.DS-11, PR.AA-03, DE.CM-01, PR.PS-04)
 related_docs:
   - ../01-policies/pol-02-access-control-and-iam.md
@@ -34,6 +34,9 @@ related_docs:
 ---
 
 # Network Segmentation, Firewall Hardening & Secure Remote Access
+
+> [!TIP]
+> **Step-by-Step Operational Playbooks ([`sysadmin-hardening-playbooks`](https://github.com/christiancleva/sysadmin-hardening-playbooks)):** [`SEC-NET-01` Firewall 7-VLAN](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/40-network-connectivity/sec-net-01-firewall-pfsense-opnsense.md) · [`SEC-NET-02` VPN OpenVPN/WireGuard](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/40-network-connectivity/sec-net-02-vpn-wireguard-openvpn.md) · [`SEC-NET-03` L2 Switches](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/40-network-connectivity/sec-net-03-network-switches-layer2.md) · [`SEC-NET-04` Wi-Fi & Guest](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/40-network-connectivity/sec-net-04-wifi-enterprise-guest.md) · [`SEC-HYP-02` Proxmox SDN](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/00-hypervisors/sec-hyp-02-proxmox-ve-networking-sdn.md) · [`SEC-SVC-07` Nginx TLS](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/30-services-applications/sec-svc-07-nginx-reverse-proxy-tls.md) · [`SEC-CLD-02` Email SPF/DKIM/DMARC](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/60-cloud-saas/sec-cld-02-email-security-spf-dkim-dmarc.md)
 
 This guide provides an open-source network security baseline using **pfSense** or **OPNsense** to satisfy **ISO/IEC 27001:2022** network controls (`A.8.20`–`A.8.22`, `A.6.7`) and **ACN Determination 379907/2025** requirements (`PR.IR-01`, `PR.DS-02`, `PR.AA-03`, `DE.CM-01`).
 

@@ -24,7 +24,7 @@ iso_27001_2022:
   - A.8.19
 nis2_relevant: true
 nis2_ref:
-  - D.Lgs. 138/2024 Art. 24.2.e, Art. 24.2.g, Art. 24.2.h, Art. 24.2.i, Art. 24.2.j
+  - D.Lgs. 138/2024 Art. 24.2.e, Art. 24.2.g, Art. 24.2.h, Art. 24.2.i, Art. 24.2.l
   - ACN Det. 379907/2025 - Annex 1 (PR.AA-01, PR.AA-03, PR.AA-05, PR.DS-01, PR.PS-02)
 related_docs:
   - ../01-policies/pol-02-access-control-and-iam.md
@@ -35,6 +35,9 @@ related_docs:
 ---
 
 # Linux, SSH & Active Directory Hardening Baseline
+
+> [!TIP]
+> **Step-by-Step Operational Playbooks ([`sysadmin-hardening-playbooks`](https://github.com/christiancleva/sysadmin-hardening-playbooks)):** [`SEC-LNX-01`](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/10-linux-core/sec-lnx-01-partitioning-filesystems.md) · [`SEC-LNX-02`](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/10-linux-core/sec-lnx-02-luks-encryption.md) · [`SEC-LNX-04`](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/10-linux-core/sec-lnx-04-ssh-hardening.md) · [`SEC-WIN-02`](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/20-windows-core/sec-win-02-bitlocker-policies.md) · [`SEC-WIN-06`](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/20-windows-core/sec-win-06-endpoints-workstations-edr.md) · [`SEC-SVC-01`](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/30-services-applications/sec-svc-01-active-directory-ds.md) · [`SEC-SVC-02`](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/30-services-applications/sec-svc-02-samba-ad-dc.md) · [`SEC-SVC-09`](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/30-services-applications/sec-svc-09-bastion-vaultwarden.md) · [`SEC-CLD-01`](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/60-cloud-saas/sec-cld-01-microsoft-365-entra-id.md)
 
 This guide defines an actionable, open-source-friendly hardening baseline for **Linux servers**, **Active Directory (Windows Server / Samba AD DC)**, and **corporate endpoints**. It translates **ISO/IEC 27001:2022** (`A.8.2`, `A.8.5`, `A.8.9`) and **ACN Determination 379907/2025** (`PR.AA-01`, `PR.AA-03`, `PR.AA-05`, `PR.DS-01`, `PR.PS-02`) into verifiable system configurations.
 

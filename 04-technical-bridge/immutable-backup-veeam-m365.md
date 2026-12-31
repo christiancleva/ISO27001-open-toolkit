@@ -30,6 +30,9 @@ related_docs:
 
 # Immutable Backups for Servers & Microsoft 365 (Veeam Community Edition)
 
+> [!TIP]
+> **Step-by-Step Operational Playbooks ([`sysadmin-hardening-playbooks`](https://github.com/christiancleva/sysadmin-hardening-playbooks)):** [`SEC-WIN-04` Veeam VBR & Hardened Repository](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/20-windows-core/sec-win-04-backup-veeam-vbr.md) · [`SEC-CLD-01` Microsoft 365 & Entra ID](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/60-cloud-saas/sec-cld-01-microsoft-365-entra-id.md) · [`SEC-STG-01` NAS/SAN & WORM](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/15-storage-nas/sec-stg-01-nas-san-security.md) · [`SEC-SVC-03` SQL Server](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/30-services-applications/sec-svc-03-sql-server-windows.md) · [`SEC-SVC-08` TeamSystem ERP](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/30-services-applications/sec-svc-08-teamsystem-erp.md)
+
 This guide provides a practical, zero-licensing-cost backup architecture for SMEs running hybrid **Windows/VMware/Hyper-V/Proxmox** servers and **Microsoft 365**, using **Veeam Backup & Replication (VBR) Community Edition** and **Veeam Backup for Microsoft 365 (VB365) Community Edition**.
 
 It serves as an alternative or complement to `immutable-backup-proxmox-pbs.md`, directly addressing **ISO/IEC 27001:2022** (`A.8.13`, `A.5.23`, `A.5.30`) and **ACN Determination 379907/2025** (`PR.DS-11`, `RC.RP-01`).

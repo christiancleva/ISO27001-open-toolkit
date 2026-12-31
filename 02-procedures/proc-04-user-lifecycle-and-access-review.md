@@ -18,7 +18,7 @@ iso_27001_2022:
   - A.8.5
 nis2_relevant: true
 nis2_ref:
-  - D.Lgs. 138/2024 Art. 24.2.i, Art. 24.2.j
+  - D.Lgs. 138/2024 Art. 24.2.i, Art. 24.2.l
   - Determinazione ACN 379907/2025 - Allegato 1 (GV.RR-04, PR.AA-01, PR.AA-03, PR.AA-05)
 related_docs:
   - ../01-policies/pol-02-access-control-and-iam.md

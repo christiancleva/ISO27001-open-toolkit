@@ -28,6 +28,9 @@ related_docs:
 
 # Immutable Backups & Disaster Recovery: Proxmox VE + PBS
 
+> [!TIP]
+> **Step-by-Step Operational Playbooks ([`sysadmin-hardening-playbooks`](https://github.com/christiancleva/sysadmin-hardening-playbooks)):** [`SEC-HYP-01` Proxmox VE](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/00-hypervisors/sec-hyp-01-proxmox-ve.md) · [`SEC-HYP-03` Proxmox Backup Server](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/00-hypervisors/sec-hyp-03-proxmox-backup-server.md) · [`SEC-LNX-06` Linux Restic Client](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/10-linux-core/sec-lnx-06-backup-restic.md) · [`SEC-STG-01` NAS/SAN & WORM](https://github.com/christiancleva/sysadmin-hardening-playbooks/blob/main/15-storage-nas/sec-stg-01-nas-san-security.md)
+
 This guide defines a ransomware-resilient backup and recovery architecture using **Proxmox Backup Server (PBS)** to satisfy **ISO/IEC 27001:2022** (`A.8.13`, `A.5.30`) and **ACN Determination 379907/2025** (`PR.DS-11`, `RC.RP-01`, `ID.IM-04`).
 
 The core principle is **append-only immutability**: even if an attacker gains full `root` access to the production hypervisor (Proxmox VE) or Active Directory, they **cannot delete, encrypt, or prune** existing backup snapshots.

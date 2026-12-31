@@ -24,7 +24,7 @@ iso_27001_2022:
   - A.6.5
 nis2_relevant: true
 nis2_ref:
-  - D.Lgs. 138/2024 Art. 24.2.i, Art. 24.2.j
+  - D.Lgs. 138/2024 Art. 24.2.i, Art. 24.2.l
   - Determinazione ACN 379907/2025 - Allegato 1 (PR.AA-01, PR.AA-03, PR.AA-05, PR.IR-01, PR.DS-01)
 related_docs:
   - ../00-isms-core/raci-governance-matrix.md
