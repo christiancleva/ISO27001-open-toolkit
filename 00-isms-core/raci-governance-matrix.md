@@ -56,14 +56,14 @@ Questo documento definisce formalmente l'organizzazione per la sicurezza informa
 | **Aggiornamenti Annuali Portale ACN** *(IP, domini, servizi)* | **A** | **R** | C | C | I | I | `acn-obligations-calendar.md` |
 | **Gestione Inventario Asset e Rischi** *(`ID.AM`, `ID.RA`)* | **A** | I | C | **R** | C | C | `risk-assessment-methodology.md`, `reg-01`, `reg-02`, `reg-07` |
 | **Hardening, Patching e Vulnerability Scan** *(`PR.PS`, `ID.RA-01`)* | **A** | I | C | **R** | I | C | `pol-05`, `proc-05`, `hardening-linux-and-ad.md`, `vulnerability-management-openvas.md` |
-| **Gestione Accessi, IAM, MFA e Offboarding** *(`PR.AA`)* | **A** | I | I | **R** | I | C | `pol-02`, `pol-07`, `proc-04`, `hardening-linux-and-ad.md` |
+| **Gestione Accessi, IAM, MFA e Offboarding** *(`PR.AA`)* | **A** | I | I | **R** | I | C | `pol-00`, `pol-02`, `proc-04`, `hardening-linux-and-ad.md` |
 | **Backup Immutabili e Test di Restore** *(`PR.DS-11`, `RC.RP-01`)* | **A** | I | I | **R** | I | C | `pol-03`, `proc-02`, `immutable-backup-proxmox-pbs.md`, `immutable-backup-veeam-m365.md` |
 | **Monitoraggio SIEM / Rete e Triage Alert** *(`DE.CM`)* | I | I | **A** | **R** | I | C | `04-technical-bridge/monitoring-wazuh-zabbix.md` |
 | **Contenimento Tecnico Incidenti** *(`RS.MA-01`)* | I | I | **A** | **R** | C | **R** | `proc-01-csirt-incident-workflow.md` |
 | **Notifica Incidenti a CSIRT Italia (24h/72h/30gg)** *(Art. 25)* | **A** | C | **R** | C | C | I | `acn-significant-incidents-all3.md`, `form-csirt-notification-draft.md`, `reg-04` |
 | **Valutazione Data Breach GDPR (72h)** | **A** | I | C | C | **R** | I | `pol-04-incident-management-csirt.md`, `reg-04` |
-| **Valutazione e Onboarding Fornitori ICT** *(`GV.SC`)* | **A** | I | C | **R** | C | C | `pol-06`, `proc-03`, `reg-03-suppliers-inventory.csv` |
-| **Formazione Management e Dipendenti** *(Art. 23, `PR.AT-01`)* | **A** | **R** | C | C | C | I | `pol-07`, `reg-06-training-awareness.csv`, `acn-obligations-calendar.md` |
+| **Valutazione e Onboarding Fornitori ICT e IA** *(`GV.SC`)* | **A** | I | C | **R** | C | C | `pol-06`, `pol-07`, `proc-03`, `reg-03-suppliers-inventory.csv` |
+| **Formazione Management, Dipendenti e AI Literacy** *(Art. 23, `PR.AT-01`, Art. 4 AI Act)* | **A** | **R** | C | C | C | I | `pol-00`, `pol-07`, `reg-06-training-awareness.csv`, `acn-obligations-calendar.md` |
 | **Audit Interno e Gestione NC/CAPA** *(Cl. 9.2, 10.2, `ID.IM-01`)* | **A** | **R** | C | C | I | I | `template-internal-audit-report.md`, `reg-05-non-conformities-capa.csv` |
 
 ---

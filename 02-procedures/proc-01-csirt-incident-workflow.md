@@ -34,7 +34,7 @@ technical_bridge:
 
 ## 1. Scopo e Condizioni di Attivazione (Trigger)
 * **Scopo:** Standardizzare le azioni di triage, contenimento tecnico, preservazione delle evidenze e notifica obbligatoria a **CSIRT Italia** al verificarsi di un incidente di sicurezza.
-* **Frequenza / Trigger:** Attivata immediatamente su alert critico da **Wazuh / Zabbix / Suricata**, segnalazione dipendente (`POL-07`) o comunicazione di incidente da parte di un fornitore ICT (`POL-06`).
+* **Frequenza / Trigger:** Attivata immediatamente su alert critico da **Wazuh / Zabbix / Suricata**, segnalazione dipendente (`POL-00` / `POL-07` in caso di data leak su strumenti IA) o comunicazione di incidente da parte di un fornitore ICT (`POL-06`).
 * **SLA / Tempistiche Critiche (Art. 25 D.Lgs. 138/2024):**
   * **Triage iniziale:** entro **2 ore** dalla rilevazione.
   * **Preallarme CSIRT Italia:** entro **24 ore** da **T0** *(momento di acquisizione consapevolezza dell'incidente significativo)*.

@@ -68,10 +68,14 @@ Adds executable, MIT-licensed **Compliance-as-Code** technical snippets to bridg
 
 ## [1.2.0] - 2026-12-31
 
-Introduces bidirectional integration with the companion operational hardening repository **[`sysadmin-hardening-playbooks`](https://github.com/christiancleva/sysadmin-hardening-playbooks)** (Governance ↔ Operations two-repo architecture) and aligns Italian NIS2 statutory citations across core governance artifacts.
+Introduces bidirectional integration with the companion operational hardening repository **[`sysadmin-hardening-playbooks`](https://github.com/christiancleva/sysadmin-hardening-playbooks)** (Governance ↔ Operations two-repo architecture), expands the policy suite to **"7+1"** with dedicated **AI Governance (`POL-07`)**, and aligns Italian NIS2 statutory citations across core governance artifacts.
 
 ### Added
 * **Companion Repository Integration (`sysadmin-hardening-playbooks`):** Added companion badges, architectural references, and direct mappings from `04-technical-bridge/README.md` and all six technical guides (`TECH-BRIDGE-01` – `TECH-BRIDGE-06`) to the 37 step-by-step operational hardening playbooks (`SEC-HYP-*`, `SEC-LNX-*`, `SEC-STG-*`, `SEC-WIN-*`, `SEC-SVC-*`, `SEC-NET-*`, `SEC-SOC-*`, `SEC-CLD-*`), while keeping `00-isms-core/soa-iso27001-nis2.csv` cleanly decoupled for standalone toolkit adoption.
+* **AI Governance & Acceptable Use Policy (`01-policies/pol-07-ai-governance-and-acceptable-use.md`):** New core policy (`POL-07`) aligned with **EU AI Act (Reg. UE 2024/1689 + Reg. UE 2026/1744 Art. 4/5/50)**, **Italian AI Law (Legge 23 settembre 2025, n. 132)**, **ISO/IEC 27001:2022**, **NIS2**, and **GDPR**, introducing a prompt data traffic-light matrix (Green/Yellow/Red), Shadow AI prohibition, AI supplier qualification (`PROC-03`), Human-in-the-Loop rules, and *AI Literacy* tracking (`reg-06`).
+
+### Changed
+* **"7+1" Policy Suite & Employee AUP Renumbering (`POL-07` → `POL-00`):** Moved the Employee Acceptable Use Policy to `01-policies/pol-00-acceptable-use-employees.md` (`POL-00`) with a dedicated responsible-AI clause cross-referencing `POL-07`, and updated all cross-references across `00-isms-core/`, `01-policies/`, `02-procedures/`, `03-registers/`, `99-templates/`, `README.md`, and `README.it.md`.
 
 ### Fixed
 * **D.Lgs. 138/2024 Art. 24(2) Lettering:** Corrected Italian legislative references from `Art. 24.2.j` (EU Directive 2022/2555 Art. 21(2)(j) numbering) to **`Art. 24.2.l`** (MFA and secure communications; Italian statutory lettering omits `j`) in `00-isms-core/soa-iso27001-nis2.csv` (`A.5.17`, `A.6.7`, `A.8.5`), `01-policies/pol-02-access-control-and-iam.md`, `01-policies/README.md`, `02-procedures/proc-04-user-lifecycle-and-access-review.md`, and `04-technical-bridge/`.

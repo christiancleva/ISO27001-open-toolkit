@@ -52,7 +52,7 @@ related_docs:
 | **OBJ-02** | Esito test di restore entro **RPO/RTO** target | `4/4` test `PASS` (`100%`) | `[es. 4/4 PASS]` | `OK` | `PROC-02` / PBS & Veeam HLR |
 | **OBJ-03** | `%` patch **P1 (Critiche)** / **P2 (Alte)** applicate entro SLA | `≥ 95%` | `[es. 98%]` | `OK` | `PROC-05` / Report OpenVAS |
 | **OBJ-04** | Tempo medio triage (`Rilevazione → T0`) e rispetto scadenze **CSIRT 24h/72h** da `T0` | Triage `< 2h` / Notifiche `100%` | `[es. 45 min / N/A]` | `OK` | `PROC-01` / `reg-04` |
-| **OBJ-05** | `%` dipendenti con awareness annuale e firma **`POL-07`** + formazione CdA Art. 23 | `100%` | `[es. 100%]` | `OK` | `reg-06-training-awareness.csv` |
+| **OBJ-05** | `%` dipendenti con awareness annuale (*incl. AI Literacy*) e firma **`POL-00`** + formazione CdA Art. 23 | `100%` | `[es. 100%]` | `OK` | `reg-06-training-awareness.csv` |
 | **OBJ-06** | `%` endpoint in uso con **cifratura disco** e **agent EDR/Wazuh** attivi | `100%` | `[es. 100%]` | `OK` | GLPI / `reg-07` |
 
 ---
@@ -61,7 +61,7 @@ related_docs:
 
 L'Organo di Amministrazione, esaminati gli input e i KPI sopra riportati, **delibera e approva**:
 
-- [ ] **Approvazione Annuale Policy & SoA (`GV.PO-02`):** Conferma/aggiornamento delle policy `POL-01` – `POL-07`, degli obiettivi `OBJ-01` – `OBJ-06` e della SoA (`soa-iso27001-nis2.csv`).
+- [ ] **Approvazione Annuale Policy & SoA (`GV.PO-02`):** Conferma/aggiornamento delle policy `POL-00` – `POL-07`, degli obiettivi `OBJ-01` – `OBJ-06` e della SoA (`soa-iso27001-nis2.csv`).
 - [ ] **Approvazione Piano Rischi (`ID.RA-06`):** Validazione di `reg-02-risk-register.csv` e delle eventuali eccezioni/controlli compensativi.
 - [ ] **`9.3.3(b)` Eventuali esigenze di modifica al SGSI (Clausola 6.3):** `[Nessuna modifica strutturale richiesta / oppure specificare variazioni di perimetro, ruoli, processi o risorse con relativa pianificazione]`
 - [ ] **Risorse e Budget:** `[es. Approvato budget per rinnovo hardware backup off-site / formazione / audit di certificazione]`

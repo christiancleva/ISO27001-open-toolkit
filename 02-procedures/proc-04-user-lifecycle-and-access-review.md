@@ -22,7 +22,7 @@ nis2_ref:
   - Determinazione ACN 379907/2025 - Allegato 1 (GV.RR-04, PR.AA-01, PR.AA-03, PR.AA-05)
 related_docs:
   - ../01-policies/pol-02-access-control-and-iam.md
-  - ../01-policies/pol-07-acceptable-use-employees.md
+  - ../01-policies/pol-00-acceptable-use-employees.md
   - ../00-isms-core/raci-governance-matrix.md
   - ../03-registers/reg-06-training-awareness.csv
   - ../03-registers/reg-07-endpoint-fleet-inventory.csv
@@ -46,11 +46,11 @@ technical_bridge:
 ---
 
 ## 2. Prerequisiti, Ruoli e Strumenti
-* **Esecutore (`R`):** System Administrator (provisioning/revoca) + HR (comunicazione e firma `POL-07`)
+* **Esecutore (`R`):** System Administrator (provisioning/revoca) + HR (comunicazione e firma `POL-00`)
 * **Approvatore (`A`):** IT Manager / Responsabile di Area
 * **Strumenti e Accessi:**
   * Console **Active Directory**, **Microsoft 365 Admin Center**, **pfSense/OPNsense** (OpenVPN/WireGuard) e server Linux (`/etc/sudoers`)
-  * Regolamento Dipendenti: `../01-policies/pol-07-acceptable-use-employees.md`
+  * Regolamento Dipendenti: `../01-policies/pol-00-acceptable-use-employees.md`
 
 ---
 
@@ -59,7 +59,7 @@ technical_bridge:
 ```mermaid
 flowchart LR
     A[1. Ticket HR /<br/>Scadenza Trimestrale] --> B{Tipo Attività}
-    B -->|Onboarding| C[Crea Account AD/M365 + MFA<br/>Firma POL-07 & Consegna PC]
+    B -->|Onboarding| C[Crea Account AD/M365 + MFA<br/>Firma POL-00 & Consegna PC]
     B -->|Offboarding| D[Disabilita AD/M365/VPN<br/>Revoca CRL & Ritiro Asset]
     B -->|Access Review| E[Export Gruppi Admin & VPN<br/>Verifica & Revoca Eccessi]
     C & D & E --> F[2. Archiviazione Evidenza<br/>Audit Trail]
@@ -68,7 +68,7 @@ flowchart LR
 ### Fase 1 — Onboarding Nuovo Dipendente (`A.5.16`, `GV.RR-04`)
 1. **Richiesta formale:** HR apre un ticket indicando nome, ruolo, data di ingresso, gruppi/cartelle richiesti e necessità di accesso remoto (VPN).
 2. **Provisioning:** Il SysAdmin crea un account nominale standard (senza privilegi di amministratore locale), attiva obbligatoriamente **MFA** su Microsoft 365 e VPN, e prepara la workstation cifrata (BitLocker/LUKS) con antimalware/agent Wazuh attivi (`hardening-linux-and-ad.md`).
-3. **Presa visione policy:** HR consegna `../01-policies/pol-07-acceptable-use-employees.md` raccogliendo la firma per accettazione e pianifica la sessione di awareness iniziale (`PR.AT-01`).
+3. **Presa visione policy:** HR consegna `../01-policies/pol-00-acceptable-use-employees.md` raccogliendo la firma per accettazione e pianifica la sessione di awareness iniziale (`PR.AT-01`).
 
 ### Fase 2 — Offboarding e Cambio Ruolo (`A.5.11`, `A.6.5`)
 1. **Revoca logica immediata:** Alla data di cessazione, il SysAdmin:
@@ -96,7 +96,7 @@ flowchart LR
 
 ## 5. Registro Evidenze di Esecuzione (Audit Trail)
 
-| Data | Esecutore | Tipo (`Onboarding`/`Offboarding`/`Review`) | Utente / Gruppo Target | Azioni Verificate (AD/M365/VPN/POL-07) | Esito (`PASS`/`FAIL`) | Link Evidenza |
+| Data | Esecutore | Tipo (`Onboarding`/`Offboarding`/`Review`) | Utente / Gruppo Target | Azioni Verificate (AD/M365/VPN/POL-00) | Esito (`PASS`/`FAIL`) | Link Evidenza |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
 | `YYYY-MM-DD` | `[Nome]` | `Review` | `Domain Admins + sudoers + VPN` | `0 account orfani, MFA 100%` | `PASS` | `[Export CSV / Ticket #]` |
 

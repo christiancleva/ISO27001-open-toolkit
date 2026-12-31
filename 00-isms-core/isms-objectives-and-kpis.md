@@ -37,7 +37,7 @@ Questo documento formalizza gli **Obiettivi di Sicurezza delle Informazioni (Cla
 | **OBJ-02** | Garantire la resilienza e il ripristino dei dati critici | Esito test di restore entro **RPO/RTO** target | `4/4` test `PASS` (`100%`) | Trimestrale | `PROC-02` / PBS & Veeam HLR | SysAdmin | Continuo |
 | **OBJ-03** | Ridurre la finestra di esposizione alle vulnerabilità | `%` patch **P1 (Critiche)** / **P2 (Alte)** applicate entro SLA | `≥ 95%` | Mensile | `PROC-05` / Report OpenVAS | SysAdmin | Continuo |
 | **OBJ-04** | Garantire la tempestività di triage e notifica NIS2 | Tempo medio di triage iniziale (`Rilevazione → T0 Consapevolezza`) e rispetto scadenze **CSIRT 24h/72h** da `T0` | Triage `< 2h` / Notifiche `100%` nei tempi | Ad ogni incidente | `PROC-01` / `reg-04` | CSIRT Referent | Continuo |
-| **OBJ-05** | Assicurare consapevolezza del personale e del CdA | `%` dipendenti con awareness annuale e firma **`POL-07`** + formazione CdA Art. 23 | `100%` | Annuale | `reg-06-training-awareness.csv` | IT Manager / HR | Q4 |
+| **OBJ-05** | Assicurare consapevolezza del personale e del CdA | `%` dipendenti con awareness annuale (*incl. AI Literacy Art. 4*) e firma **`POL-00`** + formazione CdA Art. 23 | `100%` | Annuale | `reg-06-training-awareness.csv` | IT Manager / HR | Q4 |
 | **OBJ-06** | Mantenere protetto e censito il parco endpoint | `%` endpoint in uso con **cifratura disco** e **agent EDR/Wazuh** attivi | `100%` | Trimestrale | GLPI / `reg-07` | SysAdmin | Continuo |
 
 ---
